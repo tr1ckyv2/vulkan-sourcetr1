@@ -1,0 +1,126 @@
+===== ADRENO V27 RESULTS =====
+Fri Dec 11 11:10:05 +03 2026
+
+========== cpu-bench.log ==========
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = Adreno (TM) 660 (Qualcomm Technologies Inc. Adreno Vulkan Driver) | uma: 1 | fp16: 1 | bf16: 0 | warp size: 64 | shared memory: 32768 | int dot: 0 | matrix cores: none
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch |  fa | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | --: | ------------ | --------------: | -------------------: |
+| qwen2 7B Q4_K - Medium         |   4.36 GiB |     7.62 B | Vulkan     |   0 |       4 |      32 |       32 |   0 | none         |            pp32 |          4.17 ± 0.03 |
+| qwen2 7B Q4_K - Medium         |   4.36 GiB |     7.62 B | Vulkan     |   0 |       4 |      32 |       32 |   0 | none         |            tg32 |          2.84 ± 0.05 |
+
+build: d2462f8 (1)
+
+========== cpu-inference.log ==========
+
+========== gpu-batch-1.log ==========
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = Adreno (TM) 660 (Qualcomm Technologies Inc. Adreno Vulkan Driver) | uma: 1 | fp16: 1 | bf16: 0 | warp size: 64 | shared memory: 32768 | int dot: 0 | matrix cores: none
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch |  fa | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | --: | ------------ | --------------: | -------------------: |
+ADRENO COMPAT: Vulkan 1.1 feature chain | storage16=1 | float16=1 | int8=1
+ADRENO V10: pipeline=mul_mat_vec_q4_k_f32_f32
+ADRENO V10: constant[0]=64
+ADRENO V10: constant[1]=2
+ADRENO V10: constant[2]=1
+ADRENO V10: required_subgroup_size=0 full_subgroups=0
+ADRENO V18: frozen Q4_K 32-bit unpack active
+ADRENO V19 DUMP: mul_mat_vec_q6_k_f32_f32
+constant[0]=64
+constant[1]=2
+constant[2]=1
+| qwen2 7B Q4_K - Medium         |   4.36 GiB |     7.62 B | Vulkan     |  99 |       4 |       1 |        1 |   0 | Vulkan0      |           pp128 |          1.36 ± 0.01 |
+| qwen2 7B Q4_K - Medium         |   4.36 GiB |     7.62 B | Vulkan     |  99 |       4 |       1 |        1 |   0 | Vulkan0      |            tg32 |          1.36 ± 0.00 |
+
+build: d2462f8 (1)
+
+========== gpu-batch-16.log ==========
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = Adreno (TM) 660 (Qualcomm Technologies Inc. Adreno Vulkan Driver) | uma: 1 | fp16: 1 | bf16: 0 | warp size: 64 | shared memory: 32768 | int dot: 0 | matrix cores: none
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch |  fa | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | --: | ------------ | --------------: | -------------------: |
+ADRENO COMPAT: Vulkan 1.1 feature chain | storage16=1 | float16=1 | int8=1
+ADRENO V10: pipeline=mul_mat_vec_q4_k_f32_f32
+ADRENO V10: constant[0]=64
+ADRENO V10: constant[1]=2
+ADRENO V10: constant[2]=1
+ADRENO V10: required_subgroup_size=0 full_subgroups=0
+ADRENO V18: frozen Q4_K 32-bit unpack active
+ADRENO V19 DUMP: mul_mat_vec_q6_k_f32_f32
+constant[0]=64
+constant[1]=2
+constant[2]=1
+0: 0x77730c2f4c 
+1: 0x77730c2f0c ggml_print_backtrace
+2: 0x77730d67c4 
+3: 0x776fd2252c 
+4: 0x776fd3ece4 __cxa_get_exception_ptr
+5: 0x776fd3ecc0 
+6: 0x777cea91f0 
+7: 0x777ceb8dc8 
+8: 0x777ceb099c 
+9: 0x77730ded80 ggml_backend_sched_graph_compute_async
+10: 0x776be68c10 _ZN13llama_context13graph_computeEP11ggml_cgraphb
+11: 0x776be688a4 _ZN13llama_context14process_ubatchERK12llama_ubatch14llm_graph_typeP22llama_memory_context_iR11ggml_status
+12: 0x776be69e28 _ZN13llama_context6decodeERK11llama_batch
+13: 0x776be6eb08 llama_decode
+14: 0x776bbbcc20 
+15: 0x776bbb88a4 _Z11llama_benchiPPc
+16: 0x77732fcc20 __libc_init
+libc++abi: terminating due to uncaught exception of type vk::DeviceLostError: vk::Queue::submit: ErrorDeviceLost
+
+========== gpu-batch-8.log ==========
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = Adreno (TM) 660 (Qualcomm Technologies Inc. Adreno Vulkan Driver) | uma: 1 | fp16: 1 | bf16: 0 | warp size: 64 | shared memory: 32768 | int dot: 0 | matrix cores: none
+| model                          |       size |     params | backend    | ngl | threads | n_batch | n_ubatch |  fa | dev          |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | ------: | -------: | --: | ------------ | --------------: | -------------------: |
+ADRENO COMPAT: Vulkan 1.1 feature chain | storage16=1 | float16=1 | int8=1
+ADRENO V10: pipeline=mul_mat_vec_q4_k_f32_f32
+ADRENO V10: constant[0]=64
+ADRENO V10: constant[1]=2
+ADRENO V10: constant[2]=8
+ADRENO V10: required_subgroup_size=0 full_subgroups=0
+ADRENO V19 DUMP: mul_mat_vec_q6_k_f32_f32
+constant[0]=64
+constant[1]=2
+constant[2]=8
+ADRENO V10: pipeline=mul_mat_vec_q4_k_f32_f32
+ADRENO V10: constant[0]=64
+ADRENO V10: constant[1]=2
+ADRENO V10: constant[2]=1
+ADRENO V10: required_subgroup_size=0 full_subgroups=0
+ADRENO V18: frozen Q4_K 32-bit unpack active
+ADRENO V19 DUMP: mul_mat_vec_q6_k_f32_f32
+constant[0]=64
+constant[1]=2
+constant[2]=1
+| qwen2 7B Q4_K - Medium         |   4.36 GiB |     7.62 B | Vulkan     |  99 |       4 |       8 |        8 |   0 | Vulkan0      |           pp128 |          1.32 ± 0.00 |
+| qwen2 7B Q4_K - Medium         |   4.36 GiB |     7.62 B | Vulkan     |  99 |       4 |       8 |        8 |   0 | Vulkan0      |            tg32 |          1.36 ± 0.00 |
+
+build: d2462f8 (1)
+
+========== gpu-inference.log ==========
+ADRENO COMPAT: Vulkan 1.1 feature chain | storage16=1 | float16=1 | int8=1
+ADRENO V10: pipeline=mul_mat_vec_q4_k_f32_f32
+ADRENO V10: constant[0]=64
+ADRENO V10: constant[1]=2
+ADRENO V10: constant[2]=1
+ADRENO V10: required_subgroup_size=0 full_subgroups=0
+ADRENO V18: frozen Q4_K 32-bit unpack active
+ADRENO V19 DUMP: mul_mat_vec_q6_k_f32_f32
+constant[0]=64
+constant[1]=2
+constant[2]=1
+/data/data/com.termux/files/home/ai-src/llama.cpp-b9590/src/llama-context.cpp:1712: GGML_ASSERT(n_tokens_all <= cparams.n_batch) failed
+0: 0x7201897f4c 
+1: 0x7201897f0c ggml_print_backtrace
+2: 0x72018ab754 ggml_abort
+3: 0x7203827bac _ZN13llama_context6decodeERK11llama_batch
+4: 0x720382bb08 llama_decode
+5: 0x7212c6ff38 _Z25common_context_can_seq_rmP13llama_context
+6: 0x72073bad9c _ZN19server_context_impl10load_modelER13common_params
+7: 0x72072dc680 _Z9llama_cliiPPc
+8: 0x721454cc20 __libc_init
+
+========== backend-sha256.txt ==========
+54f48c8bf73eb7b4b82c08f232c22a9c7f5d22deb51696ca2dc487396d678e4e  build-adreno660/bin/libggml-vulkan.so
