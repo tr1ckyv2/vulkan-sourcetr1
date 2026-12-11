@@ -1,0 +1,46 @@
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+CMAKE_BUILD_TYPE=RelWithDebInfo
+-- CMAKE_SYSTEM_PROCESSOR: aarch64
+-- GGML_SYSTEM_ARCH: ARM
+-- Including CPU backend
+-- ARM detected
+-- Checking for ARM features using flags:
+-- Adding CPU backend variant ggml-cpu:  
+-- Vulkan found
+-- GL_KHR_cooperative_matrix supported by glslc
+-- GL_NV_cooperative_matrix2 supported by glslc
+-- GL_NV_cooperative_matrix_decode_vector not supported by glslc
+-- GL_EXT_integer_dot_product supported by glslc
+-- GL_EXT_bfloat16 supported by glslc
+-- Including Vulkan backend
+-- ggml version: 0.14.0
+-- ggml commit:  d2462f8-dirty
+-- OpenSSL found: 3.6.3
+-- Generating embedded license file for target: llama-app
+-- Configuring done (1.1s)
+-- Generating done (0.2s)
+-- Build files have been written to: /data/data/com.termux/files/home/ai-src/llama.cpp-b9590/build-adreno660
+[0/4] Re-checking globbed directories...
+[1/23] Performing build step for 'vulkan-shaders-gen'
+ninja: no work to do.
+[2/23] Performing install step for 'vulkan-shaders-gen'
+-- Installing: /data/data/com.termux/files/home/ai-src/llama.cpp-b9590/build-adreno660/RelWithDebInfo/./vulkan-shaders-gen
+[3/23] Completed 'vulkan-shaders-gen'
+[4/23] Generate vulkan shaders for mul_mm.comp
+[5/23] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mm.comp.cpp.o
+[6/23] Linking CXX shared library bin/libggml-vulkan.so.0.14.0
+[7/23] Creating library symlink bin/libggml-vulkan.so.0 bin/libggml-vulkan.so
+[8/23] Linking CXX shared library bin/libggml.so.0.14.0
+[9/23] Creating library symlink bin/libggml.so.0 bin/libggml.so
+[10/23] Linking CXX shared library bin/libllama.so.0.0.1
+[11/23] Creating library symlink bin/libllama.so.0 bin/libllama.so
+[12/23] Linking CXX shared library bin/libmtmd.so.0.0.1
+[13/23] Creating library symlink bin/libmtmd.so.0 bin/libmtmd.so
+[14/23] Linking CXX shared library bin/libllama-common.so.0.0.1
+[15/23] Creating library symlink bin/libllama-common.so.0 bin/libllama-common.so
+[16/23] Linking CXX shared library bin/libllama-bench-impl.so
+[17/23] Linking CXX shared library bin/libllama-cli-impl.so
+[18/23] Linking CXX executable bin/test-backend-ops
+[19/23] Linking CXX executable bin/llama-bench
+[20/23] Linking CXX executable bin/llama-cli

@@ -1,0 +1,108 @@
+===== Q6_K MATMUL =====
+#elif defined(DATA_A_Q6_K)
+            const uint idx = pos_a + col * p.stride_a / LOAD_VEC_A + row;
+            const uint buf_idx = col * SHMEM_STRIDE + row * LOAD_VEC_A / 2;
+
+            const uint ib = idx / 128;                  // 2 values per idx
+            const uint iqs = idx % 128;                 // 0..127
+
+            const uint n = iqs / 64;                    // 0,1
+            const uint b = ((iqs % 64) / 32) * 4;       // 0,4
+            const uint is_b = (iqs % 16) / 8;           // 0,1
+            const uint qhshift = ((iqs % 64) / 16) * 2; // 0,2,4,6
+            const uint is = 8 * n + qhshift + is_b;     // 0..15
+            const uint qsi = n * 32 + (iqs % 32);       // 0..63
+            const uint qhi = n * 16 + (iqs % 16);       // 0..31
+
+            const float dscale = float(data_a_packed16[ib].d) * adreno_mm_q6k_scale(ib, is);
+
+            const uint ql = (uint(data_a_packed16[ib].ql[qsi]) >> b) & 0x0F0F;
+            const uint qh = (uint(data_a_packed16[ib].qh[qhi]) >> qhshift) & 0x0303;
+            const vec2 q = (adreno_mm_unpack8_f32(ql | (qh << 4)).xy - 32) * dscale;
+
+            buf_a[buf_idx] = FLOAT_TYPEV2(q.x, q.y);
+#elif defined(DATA_A_IQ1_S)
+            const uint idx = pos_a + col * p.stride_a / LOAD_VEC_A + row;
+            const uint buf_idx = col * SHMEM_STRIDE + row * LOAD_VEC_A / 2;
+
+            const uint ib = idx / 32;                  // 8 values per idx
+            const uint ib32 = (idx % 32) / 4;         // 0..7
+            const uint ib8 = idx % 32;
+===== SIGNED SCALE FUNCTION =====
+float adreno_mm_q6k_scale(uint ib, uint idx) {
+    uint bits =
+        uint(data_a_packed16[ib].scales[idx / 2u])
+        & 65535u;
+
+    uint raw =
+        (bits >> ((idx & 1u) * 8u)) & 255u;
+
+    return float(int(raw ^ 128u) - 128);
+}
+#endif
+===== CURRENT PATCH =====
+diff --git a/ggml/src/ggml-vulkan/vulkan-shaders/mul_mm_funcs.glsl b/ggml/src/ggml-vulkan/vulkan-shaders/mul_mm_funcs.glsl
+index 7359516..d34578a 100644
+--- a/ggml/src/ggml-vulkan/vulkan-shaders/mul_mm_funcs.glsl
++++ b/ggml/src/ggml-vulkan/vulkan-shaders/mul_mm_funcs.glsl
+@@ -1,3 +1,28 @@
++
++// Adreno compatibility: unpack using 32-bit arithmetic.
++vec4 adreno_mm_unpack8_f32(uint v) {
++    return vec4(
++        float(v & 255u),
++        float((v >> 8u) & 255u),
++        float((v >> 16u) & 255u),
++        float((v >> 24u) & 255u)
++    );
++}
++
++
++#if defined(DATA_A_Q6_K)
++float adreno_mm_q6k_scale(uint ib, uint idx) {
++    uint bits =
++        uint(data_a_packed16[ib].scales[idx / 2u])
++        & 65535u;
++
++    uint raw =
++        (bits >> ((idx & 1u) * 8u)) & 255u;
++
++    return float(int(raw ^ 128u) - 128);
++}
++#endif
++
+ void load_a_to_shmem(const uint pos_a, const uint row, const uint col, const uint idx_m, const uint block, const uint end_k) {
+ #if defined(DATA_A_F32) || defined(DATA_A_F16)
+ #if LOAD_VEC_A == 8
+@@ -219,7 +244,7 @@ void load_a_to_shmem(const uint pos_a, const uint row, const uint col, const uin
+             const float d = loadd.x * sc;
+             const float m = -loadd.y * mbyte;
+ 
+-            const vec4 q = vec4(unpack8((data_a_packed32[ib].qs[qsi / 4] >> (b * 4)) & 0x0F0F0F0F));
++            const vec4 q = adreno_mm_unpack8_f32((data_a_packed32[ib].qs[qsi / 4] >> (b * 4)) & 0x0F0F0F0F);
+ 
+             buf_a[buf_idx    ] = FLOAT_TYPEV2(fma(d, q.x, m), fma(d, q.y, m));
+             buf_a[buf_idx + 1] = FLOAT_TYPEV2(fma(d, q.z, m), fma(d, q.w, m));
+@@ -258,7 +283,7 @@ void load_a_to_shmem(const uint pos_a, const uint row, const uint col, const uin
+ 
+             const uint qs = (data_a_packed32[ib].qs[qsi / 4] >> (b * 4)) & 0x0F0F0F0F;
+             const uint qh = ((data_a_packed32[ib].qh[qhi / 4] >> (iqs / 16)) & 0x01010101) << 4;
+-            const vec4 q = vec4(unpack8(qs | qh));
++            const vec4 q = adreno_mm_unpack8_f32(qs | qh);
+ 
+             buf_a[buf_idx    ] = FLOAT_TYPEV2(fma(d, q.x, m), fma(d, q.y, m));
+             buf_a[buf_idx + 1] = FLOAT_TYPEV2(fma(d, q.z, m), fma(d, q.w, m));
+@@ -277,11 +302,11 @@ void load_a_to_shmem(const uint pos_a, const uint row, const uint col, const uin
+             const uint qsi = n * 32 + (iqs % 32);       // 0..63
+             const uint qhi = n * 16 + (iqs % 16);       // 0..31
+ 
+-            const float dscale = float(data_a[ib].d) * float(data_a[ib].scales[is]);
++            const float dscale = float(data_a_packed16[ib].d) * adreno_mm_q6k_scale(ib, is);
+ 
+             const uint ql = (uint(data_a_packed16[ib].ql[qsi]) >> b) & 0x0F0F;
+             const uint qh = (uint(data_a_packed16[ib].qh[qhi]) >> qhshift) & 0x0303;
+-            const vec2 q = (vec2(unpack8(ql | (qh << 4)).xy) - 32) * dscale;
++            const vec2 q = (adreno_mm_unpack8_f32(ql | (qh << 4)).xy - 32) * dscale;
+ 
+             buf_a[buf_idx] = FLOAT_TYPEV2(q.x, q.y);
+ #elif defined(DATA_A_IQ1_S)
