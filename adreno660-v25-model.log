@@ -1,0 +1,1568 @@
+0.00.021.471 I srv    load_model: loading model '/data/data/com.termux/files/home/models/qwen-coder-7b.gguf'
+0.00.021.506 I common_init_result: fitting params to device memory ...
+0.00.021.507 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.00.021.509 I common_params_fit_impl: getting device memory data for initial parameters:
+0.00.065.445 I llama_model_loader: loaded meta data with 29 key-value pairs and 339 tensors from /data/data/com.termux/files/home/models/qwen-coder-7b.gguf (version GGUF V3 (latest))
+0.00.065.462 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+0.00.065.465 I llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+0.00.065.466 I llama_model_loader: - kv   1:                               general.type str              = model
+0.00.065.467 I llama_model_loader: - kv   2:                               general.name str              = Qwen2.5 Coder 7B Instruct GGUF
+0.00.065.468 I llama_model_loader: - kv   3:                           general.finetune str              = Instruct-GGUF
+0.00.065.469 I llama_model_loader: - kv   4:                           general.basename str              = Qwen2.5-Coder
+0.00.065.469 I llama_model_loader: - kv   5:                         general.size_label str              = 7B
+0.00.065.472 I llama_model_loader: - kv   6:                          qwen2.block_count u32              = 28
+0.00.065.472 I llama_model_loader: - kv   7:                       qwen2.context_length u32              = 131072
+0.00.065.473 I llama_model_loader: - kv   8:                     qwen2.embedding_length u32              = 3584
+0.00.065.474 I llama_model_loader: - kv   9:                  qwen2.feed_forward_length u32              = 18944
+0.00.065.474 I llama_model_loader: - kv  10:                 qwen2.attention.head_count u32              = 28
+0.00.065.475 I llama_model_loader: - kv  11:              qwen2.attention.head_count_kv u32              = 4
+0.00.065.479 I llama_model_loader: - kv  12:                       qwen2.rope.freq_base f32              = 1000000.000000
+0.00.065.482 I llama_model_loader: - kv  13:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+0.00.065.482 I llama_model_loader: - kv  14:                          general.file_type u32              = 15
+0.00.065.484 I llama_model_loader: - kv  15:                       tokenizer.ggml.model str              = gpt2
+0.00.065.484 I llama_model_loader: - kv  16:                         tokenizer.ggml.pre str              = qwen2
+0.00.087.357 I llama_model_loader: - kv  17:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+0.00.093.958 I llama_model_loader: - kv  18:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+0.00.116.011 I llama_model_loader: - kv  19:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+0.00.116.020 I llama_model_loader: - kv  20:                tokenizer.ggml.eos_token_id u32              = 151645
+0.00.116.021 I llama_model_loader: - kv  21:            tokenizer.ggml.padding_token_id u32              = 151643
+0.00.116.022 I llama_model_loader: - kv  22:                tokenizer.ggml.bos_token_id u32              = 151643
+0.00.116.023 I llama_model_loader: - kv  23:               tokenizer.ggml.add_bos_token bool             = false
+0.00.116.026 I llama_model_loader: - kv  24:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+0.00.116.027 I llama_model_loader: - kv  25:               general.quantization_version u32              = 2
+0.00.116.028 I llama_model_loader: - kv  26:                                   split.no u16              = 0
+0.00.116.029 I llama_model_loader: - kv  27:                                split.count u16              = 0
+0.00.116.029 I llama_model_loader: - kv  28:                        split.tensors.count i32              = 339
+0.00.116.031 I llama_model_loader: - type  f32:  141 tensors
+0.00.116.033 I llama_model_loader: - type q4_K:  169 tensors
+0.00.116.033 I llama_model_loader: - type q6_K:   29 tensors
+0.00.116.035 I print_info: file format = GGUF V3 (latest)
+0.00.116.037 I print_info: file type   = Q4_K - Medium
+0.00.116.040 I print_info: file size   = 4.36 GiB (4.91 BPW) 
+0.00.203.510 D init_tokenizer: initializing tokenizer for type 2
+0.00.230.347 I load: 0 unused tokens
+0.00.230.375 D load: control token: 151659 '<|fim_prefix|>' is not marked as EOG
+0.00.230.376 D load: control token: 151656 '<|video_pad|>' is not marked as EOG
+0.00.230.376 D load: control token: 151655 '<|image_pad|>' is not marked as EOG
+0.00.230.377 D load: control token: 151653 '<|vision_end|>' is not marked as EOG
+0.00.230.378 D load: control token: 151652 '<|vision_start|>' is not marked as EOG
+0.00.230.379 D load: control token: 151651 '<|quad_end|>' is not marked as EOG
+0.00.230.379 D load: control token: 151649 '<|box_end|>' is not marked as EOG
+0.00.230.380 D load: control token: 151648 '<|box_start|>' is not marked as EOG
+0.00.230.381 D load: control token: 151646 '<|object_ref_start|>' is not marked as EOG
+0.00.230.381 D load: control token: 151644 '<|im_start|>' is not marked as EOG
+0.00.230.617 D load: control token: 151661 '<|fim_suffix|>' is not marked as EOG
+0.00.230.638 D load: control token: 151647 '<|object_ref_end|>' is not marked as EOG
+0.00.231.098 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.231.234 D load: control token: 151660 '<|fim_middle|>' is not marked as EOG
+0.00.231.575 D load: control token: 151654 '<|vision_pad|>' is not marked as EOG
+0.00.231.778 D load: control token: 151650 '<|quad_start|>' is not marked as EOG
+0.00.262.281 I load: printing all EOG tokens:
+0.00.262.290 I load:   - 128247 ('</s>')
+0.00.262.291 I load:   - 151643 ('<|endoftext|>')
+0.00.262.292 I load:   - 151645 ('<|im_end|>')
+0.00.262.293 I load:   - 151662 ('<|fim_pad|>')
+0.00.262.293 I load:   - 151663 ('<|repo_name|>')
+0.00.262.294 I load:   - 151664 ('<|file_sep|>')
+0.00.262.538 I load: special tokens cache size = 23
+0.00.311.548 I load: token to piece cache size = 0.9310 MB
+0.00.311.567 I print_info: arch                  = qwen2
+0.00.311.568 I print_info: vocab_only            = 0
+0.00.311.568 I print_info: no_alloc              = 1
+0.00.311.569 I print_info: n_ctx_train           = 131072
+0.00.311.570 I print_info: n_embd_inp            = 3584
+0.00.311.571 I print_info: n_embd                = 3584
+0.00.311.572 I print_info: n_embd_out            = 3584
+0.00.311.572 I print_info: n_layer               = 28
+0.00.311.573 I print_info: n_layer_all           = 28
+0.00.311.591 I print_info: n_head                = 28
+0.00.311.593 I print_info: n_head_kv             = 4
+0.00.311.594 I print_info: n_rot                 = 128
+0.00.311.595 I print_info: n_swa                 = 0
+0.00.311.596 I print_info: is_swa_any            = 0
+0.00.311.596 I print_info: n_embd_head_k         = 128
+0.00.311.597 I print_info: n_embd_head_v         = 128
+0.00.311.598 I print_info: n_gqa                 = 7
+0.00.311.599 I print_info: n_embd_k_gqa          = 512
+0.00.311.601 I print_info: n_embd_v_gqa          = 512
+0.00.311.602 I print_info: f_norm_eps            = 0.0e+00
+0.00.311.603 I print_info: f_norm_rms_eps        = 1.0e-06
+0.00.311.604 I print_info: f_clamp_kqv           = 0.0e+00
+0.00.311.605 I print_info: f_max_alibi_bias      = 0.0e+00
+0.00.311.605 I print_info: f_logit_scale         = 0.0e+00
+0.00.311.606 I print_info: f_attn_scale          = 0.0e+00
+0.00.311.607 I print_info: f_attn_value_scale    = 0.0000
+0.00.311.609 I print_info: n_ff                  = 18944
+0.00.311.609 I print_info: n_expert              = 0
+0.00.311.610 I print_info: n_expert_used         = 0
+0.00.311.610 I print_info: n_expert_groups       = 0
+0.00.311.611 I print_info: n_group_used          = 0
+0.00.311.611 I print_info: causal attn           = 1
+0.00.311.612 I print_info: pooling type          = -1
+0.00.311.612 I print_info: rope type             = 2
+0.00.311.613 I print_info: rope scaling          = linear
+0.00.311.614 I print_info: freq_base_train       = 1000000.0
+0.00.311.615 I print_info: freq_scale_train      = 1
+0.00.311.615 I print_info: n_ctx_orig_yarn       = 131072
+0.00.311.616 I print_info: rope_yarn_log_mul     = 0.0000
+0.00.311.616 I print_info: rope_finetuned        = unknown
+0.00.311.618 I print_info: model type            = 7B
+0.00.311.619 I print_info: model params          = 7.62 B
+0.00.311.619 I print_info: general.name          = Qwen2.5 Coder 7B Instruct GGUF
+0.00.311.621 I print_info: vocab type            = BPE
+0.00.311.622 I print_info: n_vocab               = 152064
+0.00.311.622 I print_info: n_merges              = 151387
+0.00.311.623 I print_info: BOS token             = 151643 '<|endoftext|>'
+0.00.311.624 I print_info: EOS token             = 151645 '<|im_end|>'
+0.00.311.624 I print_info: EOT token             = 151645 '<|im_end|>'
+0.00.311.625 I print_info: PAD token             = 151643 '<|endoftext|>'
+0.00.311.626 I print_info: LF token              = 198 'Ċ'
+0.00.311.627 I print_info: FIM PRE token         = 151659 '<|fim_prefix|>'
+0.00.311.627 I print_info: FIM SUF token         = 151661 '<|fim_suffix|>'
+0.00.311.628 I print_info: FIM MID token         = 151660 '<|fim_middle|>'
+0.00.311.628 I print_info: FIM PAD token         = 151662 '<|fim_pad|>'
+0.00.311.629 I print_info: FIM REP token         = 151663 '<|repo_name|>'
+0.00.311.630 I print_info: FIM SEP token         = 151664 '<|file_sep|>'
+0.00.311.630 I print_info: EOG token             = 128247 '</s>'
+0.00.311.631 I print_info: EOG token             = 151643 '<|endoftext|>'
+0.00.311.632 I print_info: EOG token             = 151645 '<|im_end|>'
+0.00.311.632 I print_info: EOG token             = 151662 '<|fim_pad|>'
+0.00.311.633 I print_info: EOG token             = 151663 '<|repo_name|>'
+0.00.311.633 I print_info: EOG token             = 151664 '<|file_sep|>'
+0.00.311.634 I print_info: max token length      = 256
+0.00.311.635 I load_tensors: loading model tensors, this can take a while... (mmap = false, direct_io = false)
+0.00.311.670 D load_tensors: layer   0 assigned to device CPU, is_swa = 0
+0.00.311.670 D load_tensors: layer   1 assigned to device CPU, is_swa = 0
+0.00.311.671 D load_tensors: layer   2 assigned to device CPU, is_swa = 0
+0.00.311.672 D load_tensors: layer   3 assigned to device CPU, is_swa = 0
+0.00.311.672 D load_tensors: layer   4 assigned to device CPU, is_swa = 0
+0.00.311.673 D load_tensors: layer   5 assigned to device CPU, is_swa = 0
+0.00.311.673 D load_tensors: layer   6 assigned to device CPU, is_swa = 0
+0.00.311.674 D load_tensors: layer   7 assigned to device CPU, is_swa = 0
+0.00.311.674 D load_tensors: layer   8 assigned to device CPU, is_swa = 0
+0.00.311.675 D load_tensors: layer   9 assigned to device CPU, is_swa = 0
+0.00.311.675 D load_tensors: layer  10 assigned to device CPU, is_swa = 0
+0.00.311.676 D load_tensors: layer  11 assigned to device CPU, is_swa = 0
+0.00.311.676 D load_tensors: layer  12 assigned to device CPU, is_swa = 0
+0.00.311.677 D load_tensors: layer  13 assigned to device CPU, is_swa = 0
+0.00.311.678 D load_tensors: layer  14 assigned to device CPU, is_swa = 0
+0.00.311.678 D load_tensors: layer  15 assigned to device CPU, is_swa = 0
+0.00.311.679 D load_tensors: layer  16 assigned to device CPU, is_swa = 0
+0.00.311.679 D load_tensors: layer  17 assigned to device CPU, is_swa = 0
+0.00.311.680 D load_tensors: layer  18 assigned to device CPU, is_swa = 0
+0.00.311.680 D load_tensors: layer  19 assigned to device CPU, is_swa = 0
+0.00.311.681 D load_tensors: layer  20 assigned to device CPU, is_swa = 0
+0.00.311.681 D load_tensors: layer  21 assigned to device CPU, is_swa = 0
+0.00.311.682 D load_tensors: layer  22 assigned to device CPU, is_swa = 0
+0.00.311.682 D load_tensors: layer  23 assigned to device CPU, is_swa = 0
+0.00.311.683 D load_tensors: layer  24 assigned to device CPU, is_swa = 0
+0.00.311.683 D load_tensors: layer  25 assigned to device CPU, is_swa = 0
+0.00.311.684 D load_tensors: layer  26 assigned to device CPU, is_swa = 0
+0.00.311.685 D load_tensors: layer  27 assigned to device CPU, is_swa = 0
+0.00.311.685 D load_tensors: layer  28 assigned to device CPU, is_swa = 0
+0.00.311.729 D create_tensor: loading tensor token_embd.weight
+0.00.311.736 D create_tensor: loading tensor output_norm.weight
+0.00.311.809 D create_tensor: loading tensor output.weight
+0.00.311.816 D create_tensor: loading tensor blk.0.attn_norm.weight
+0.00.311.823 D create_tensor: loading tensor blk.0.attn_q.weight
+0.00.311.828 D create_tensor: loading tensor blk.0.attn_k.weight
+0.00.311.833 D create_tensor: loading tensor blk.0.attn_v.weight
+0.00.311.839 D create_tensor: loading tensor blk.0.attn_q.bias
+0.00.311.844 D create_tensor: loading tensor blk.0.attn_k.bias
+0.00.311.848 D create_tensor: loading tensor blk.0.attn_v.bias
+0.00.311.853 D create_tensor: loading tensor blk.0.attn_output.weight
+0.00.311.859 D create_tensor: loading tensor blk.0.ffn_norm.weight
+0.00.311.864 D create_tensor: loading tensor blk.0.ffn_gate.weight
+0.00.311.869 D create_tensor: loading tensor blk.0.ffn_down.weight
+0.00.311.873 D create_tensor: loading tensor blk.0.ffn_up.weight
+0.00.311.878 D create_tensor: loading tensor blk.1.attn_norm.weight
+0.00.311.884 D create_tensor: loading tensor blk.1.attn_q.weight
+0.00.311.889 D create_tensor: loading tensor blk.1.attn_k.weight
+0.00.311.894 D create_tensor: loading tensor blk.1.attn_v.weight
+0.00.311.898 D create_tensor: loading tensor blk.1.attn_q.bias
+0.00.311.902 D create_tensor: loading tensor blk.1.attn_k.bias
+0.00.311.906 D create_tensor: loading tensor blk.1.attn_v.bias
+0.00.311.910 D create_tensor: loading tensor blk.1.attn_output.weight
+0.00.311.915 D create_tensor: loading tensor blk.1.ffn_norm.weight
+0.00.311.919 D create_tensor: loading tensor blk.1.ffn_gate.weight
+0.00.311.924 D create_tensor: loading tensor blk.1.ffn_down.weight
+0.00.311.928 D create_tensor: loading tensor blk.1.ffn_up.weight
+0.00.311.933 D create_tensor: loading tensor blk.2.attn_norm.weight
+0.00.311.938 D create_tensor: loading tensor blk.2.attn_q.weight
+0.00.311.944 D create_tensor: loading tensor blk.2.attn_k.weight
+0.00.311.948 D create_tensor: loading tensor blk.2.attn_v.weight
+0.00.311.952 D create_tensor: loading tensor blk.2.attn_q.bias
+0.00.311.957 D create_tensor: loading tensor blk.2.attn_k.bias
+0.00.311.961 D create_tensor: loading tensor blk.2.attn_v.bias
+0.00.311.965 D create_tensor: loading tensor blk.2.attn_output.weight
+0.00.311.969 D create_tensor: loading tensor blk.2.ffn_norm.weight
+0.00.311.974 D create_tensor: loading tensor blk.2.ffn_gate.weight
+0.00.311.978 D create_tensor: loading tensor blk.2.ffn_down.weight
+0.00.311.982 D create_tensor: loading tensor blk.2.ffn_up.weight
+0.00.311.987 D create_tensor: loading tensor blk.3.attn_norm.weight
+0.00.311.993 D create_tensor: loading tensor blk.3.attn_q.weight
+0.00.311.997 D create_tensor: loading tensor blk.3.attn_k.weight
+0.00.312.001 D create_tensor: loading tensor blk.3.attn_v.weight
+0.00.312.005 D create_tensor: loading tensor blk.3.attn_q.bias
+0.00.312.009 D create_tensor: loading tensor blk.3.attn_k.bias
+0.00.312.014 D create_tensor: loading tensor blk.3.attn_v.bias
+0.00.312.018 D create_tensor: loading tensor blk.3.attn_output.weight
+0.00.312.022 D create_tensor: loading tensor blk.3.ffn_norm.weight
+0.00.312.026 D create_tensor: loading tensor blk.3.ffn_gate.weight
+0.00.312.030 D create_tensor: loading tensor blk.3.ffn_down.weight
+0.00.312.034 D create_tensor: loading tensor blk.3.ffn_up.weight
+0.00.312.040 D create_tensor: loading tensor blk.4.attn_norm.weight
+0.00.312.045 D create_tensor: loading tensor blk.4.attn_q.weight
+0.00.312.050 D create_tensor: loading tensor blk.4.attn_k.weight
+0.00.312.054 D create_tensor: loading tensor blk.4.attn_v.weight
+0.00.312.059 D create_tensor: loading tensor blk.4.attn_q.bias
+0.00.312.063 D create_tensor: loading tensor blk.4.attn_k.bias
+0.00.312.067 D create_tensor: loading tensor blk.4.attn_v.bias
+0.00.312.071 D create_tensor: loading tensor blk.4.attn_output.weight
+0.00.312.075 D create_tensor: loading tensor blk.4.ffn_norm.weight
+0.00.312.079 D create_tensor: loading tensor blk.4.ffn_gate.weight
+0.00.312.083 D create_tensor: loading tensor blk.4.ffn_down.weight
+0.00.312.087 D create_tensor: loading tensor blk.4.ffn_up.weight
+0.00.312.092 D create_tensor: loading tensor blk.5.attn_norm.weight
+0.00.312.097 D create_tensor: loading tensor blk.5.attn_q.weight
+0.00.312.101 D create_tensor: loading tensor blk.5.attn_k.weight
+0.00.312.106 D create_tensor: loading tensor blk.5.attn_v.weight
+0.00.312.110 D create_tensor: loading tensor blk.5.attn_q.bias
+0.00.312.114 D create_tensor: loading tensor blk.5.attn_k.bias
+0.00.312.118 D create_tensor: loading tensor blk.5.attn_v.bias
+0.00.312.122 D create_tensor: loading tensor blk.5.attn_output.weight
+0.00.312.126 D create_tensor: loading tensor blk.5.ffn_norm.weight
+0.00.312.131 D create_tensor: loading tensor blk.5.ffn_gate.weight
+0.00.312.135 D create_tensor: loading tensor blk.5.ffn_down.weight
+0.00.312.140 D create_tensor: loading tensor blk.5.ffn_up.weight
+0.00.312.145 D create_tensor: loading tensor blk.6.attn_norm.weight
+0.00.312.151 D create_tensor: loading tensor blk.6.attn_q.weight
+0.00.312.155 D create_tensor: loading tensor blk.6.attn_k.weight
+0.00.312.159 D create_tensor: loading tensor blk.6.attn_v.weight
+0.00.312.164 D create_tensor: loading tensor blk.6.attn_q.bias
+0.00.312.168 D create_tensor: loading tensor blk.6.attn_k.bias
+0.00.312.172 D create_tensor: loading tensor blk.6.attn_v.bias
+0.00.312.176 D create_tensor: loading tensor blk.6.attn_output.weight
+0.00.312.181 D create_tensor: loading tensor blk.6.ffn_norm.weight
+0.00.312.185 D create_tensor: loading tensor blk.6.ffn_gate.weight
+0.00.312.190 D create_tensor: loading tensor blk.6.ffn_down.weight
+0.00.312.195 D create_tensor: loading tensor blk.6.ffn_up.weight
+0.00.312.199 D create_tensor: loading tensor blk.7.attn_norm.weight
+0.00.312.205 D create_tensor: loading tensor blk.7.attn_q.weight
+0.00.312.210 D create_tensor: loading tensor blk.7.attn_k.weight
+0.00.312.214 D create_tensor: loading tensor blk.7.attn_v.weight
+0.00.312.219 D create_tensor: loading tensor blk.7.attn_q.bias
+0.00.312.223 D create_tensor: loading tensor blk.7.attn_k.bias
+0.00.312.228 D create_tensor: loading tensor blk.7.attn_v.bias
+0.00.312.232 D create_tensor: loading tensor blk.7.attn_output.weight
+0.00.312.237 D create_tensor: loading tensor blk.7.ffn_norm.weight
+0.00.312.242 D create_tensor: loading tensor blk.7.ffn_gate.weight
+0.00.312.247 D create_tensor: loading tensor blk.7.ffn_down.weight
+0.00.312.251 D create_tensor: loading tensor blk.7.ffn_up.weight
+0.00.312.256 D create_tensor: loading tensor blk.8.attn_norm.weight
+0.00.312.263 D create_tensor: loading tensor blk.8.attn_q.weight
+0.00.312.267 D create_tensor: loading tensor blk.8.attn_k.weight
+0.00.312.272 D create_tensor: loading tensor blk.8.attn_v.weight
+0.00.312.277 D create_tensor: loading tensor blk.8.attn_q.bias
+0.00.312.282 D create_tensor: loading tensor blk.8.attn_k.bias
+0.00.312.286 D create_tensor: loading tensor blk.8.attn_v.bias
+0.00.312.291 D create_tensor: loading tensor blk.8.attn_output.weight
+0.00.312.297 D create_tensor: loading tensor blk.8.ffn_norm.weight
+0.00.312.301 D create_tensor: loading tensor blk.8.ffn_gate.weight
+0.00.312.306 D create_tensor: loading tensor blk.8.ffn_down.weight
+0.00.312.311 D create_tensor: loading tensor blk.8.ffn_up.weight
+0.00.312.316 D create_tensor: loading tensor blk.9.attn_norm.weight
+0.00.312.323 D create_tensor: loading tensor blk.9.attn_q.weight
+0.00.312.328 D create_tensor: loading tensor blk.9.attn_k.weight
+0.00.312.333 D create_tensor: loading tensor blk.9.attn_v.weight
+0.00.312.338 D create_tensor: loading tensor blk.9.attn_q.bias
+0.00.312.343 D create_tensor: loading tensor blk.9.attn_k.bias
+0.00.312.348 D create_tensor: loading tensor blk.9.attn_v.bias
+0.00.312.362 D create_tensor: loading tensor blk.9.attn_output.weight
+0.00.312.366 D create_tensor: loading tensor blk.9.ffn_norm.weight
+0.00.312.371 D create_tensor: loading tensor blk.9.ffn_gate.weight
+0.00.312.379 D create_tensor: loading tensor blk.9.ffn_down.weight
+0.00.312.384 D create_tensor: loading tensor blk.9.ffn_up.weight
+0.00.312.389 D create_tensor: loading tensor blk.10.attn_norm.weight
+0.00.312.398 D create_tensor: loading tensor blk.10.attn_q.weight
+0.00.312.403 D create_tensor: loading tensor blk.10.attn_k.weight
+0.00.312.410 D create_tensor: loading tensor blk.10.attn_v.weight
+0.00.312.415 D create_tensor: loading tensor blk.10.attn_q.bias
+0.00.312.422 D create_tensor: loading tensor blk.10.attn_k.bias
+0.00.312.428 D create_tensor: loading tensor blk.10.attn_v.bias
+0.00.312.432 D create_tensor: loading tensor blk.10.attn_output.weight
+0.00.312.440 D create_tensor: loading tensor blk.10.ffn_norm.weight
+0.00.312.445 D create_tensor: loading tensor blk.10.ffn_gate.weight
+0.00.312.449 D create_tensor: loading tensor blk.10.ffn_down.weight
+0.00.312.454 D create_tensor: loading tensor blk.10.ffn_up.weight
+0.00.312.461 D create_tensor: loading tensor blk.11.attn_norm.weight
+0.00.312.468 D create_tensor: loading tensor blk.11.attn_q.weight
+0.00.312.475 D create_tensor: loading tensor blk.11.attn_k.weight
+0.00.312.479 D create_tensor: loading tensor blk.11.attn_v.weight
+0.00.312.486 D create_tensor: loading tensor blk.11.attn_q.bias
+0.00.312.491 D create_tensor: loading tensor blk.11.attn_k.bias
+0.00.312.497 D create_tensor: loading tensor blk.11.attn_v.bias
+0.00.312.504 D create_tensor: loading tensor blk.11.attn_output.weight
+0.00.312.508 D create_tensor: loading tensor blk.11.ffn_norm.weight
+0.00.312.515 D create_tensor: loading tensor blk.11.ffn_gate.weight
+0.00.312.520 D create_tensor: loading tensor blk.11.ffn_down.weight
+0.00.312.524 D create_tensor: loading tensor blk.11.ffn_up.weight
+0.00.312.529 D create_tensor: loading tensor blk.12.attn_norm.weight
+0.00.312.538 D create_tensor: loading tensor blk.12.attn_q.weight
+0.00.312.542 D create_tensor: loading tensor blk.12.attn_k.weight
+0.00.312.547 D create_tensor: loading tensor blk.12.attn_v.weight
+0.00.312.555 D create_tensor: loading tensor blk.12.attn_q.bias
+0.00.312.561 D create_tensor: loading tensor blk.12.attn_k.bias
+0.00.312.565 D create_tensor: loading tensor blk.12.attn_v.bias
+0.00.312.572 D create_tensor: loading tensor blk.12.attn_output.weight
+0.00.312.578 D create_tensor: loading tensor blk.12.ffn_norm.weight
+0.00.312.582 D create_tensor: loading tensor blk.12.ffn_gate.weight
+0.00.312.587 D create_tensor: loading tensor blk.12.ffn_down.weight
+0.00.312.593 D create_tensor: loading tensor blk.12.ffn_up.weight
+0.00.312.599 D create_tensor: loading tensor blk.13.attn_norm.weight
+0.00.312.605 D create_tensor: loading tensor blk.13.attn_q.weight
+0.00.312.612 D create_tensor: loading tensor blk.13.attn_k.weight
+0.00.312.617 D create_tensor: loading tensor blk.13.attn_v.weight
+0.00.312.623 D create_tensor: loading tensor blk.13.attn_q.bias
+0.00.312.627 D create_tensor: loading tensor blk.13.attn_k.bias
+0.00.312.634 D create_tensor: loading tensor blk.13.attn_v.bias
+0.00.312.639 D create_tensor: loading tensor blk.13.attn_output.weight
+0.00.312.643 D create_tensor: loading tensor blk.13.ffn_norm.weight
+0.00.312.648 D create_tensor: loading tensor blk.13.ffn_gate.weight
+0.00.312.655 D create_tensor: loading tensor blk.13.ffn_down.weight
+0.00.312.660 D create_tensor: loading tensor blk.13.ffn_up.weight
+0.00.312.665 D create_tensor: loading tensor blk.14.attn_norm.weight
+0.00.312.671 D create_tensor: loading tensor blk.14.attn_q.weight
+0.00.312.677 D create_tensor: loading tensor blk.14.attn_k.weight
+0.00.312.683 D create_tensor: loading tensor blk.14.attn_v.weight
+0.00.312.687 D create_tensor: loading tensor blk.14.attn_q.bias
+0.00.312.694 D create_tensor: loading tensor blk.14.attn_k.bias
+0.00.312.698 D create_tensor: loading tensor blk.14.attn_v.bias
+0.00.312.703 D create_tensor: loading tensor blk.14.attn_output.weight
+0.00.312.708 D create_tensor: loading tensor blk.14.ffn_norm.weight
+0.00.312.712 D create_tensor: loading tensor blk.14.ffn_gate.weight
+0.00.312.719 D create_tensor: loading tensor blk.14.ffn_down.weight
+0.00.312.723 D create_tensor: loading tensor blk.14.ffn_up.weight
+0.00.312.728 D create_tensor: loading tensor blk.15.attn_norm.weight
+0.00.312.737 D create_tensor: loading tensor blk.15.attn_q.weight
+0.00.312.742 D create_tensor: loading tensor blk.15.attn_k.weight
+0.00.312.750 D create_tensor: loading tensor blk.15.attn_v.weight
+0.00.312.754 D create_tensor: loading tensor blk.15.attn_q.bias
+0.00.312.759 D create_tensor: loading tensor blk.15.attn_k.bias
+0.00.312.763 D create_tensor: loading tensor blk.15.attn_v.bias
+0.00.312.771 D create_tensor: loading tensor blk.15.attn_output.weight
+0.00.312.775 D create_tensor: loading tensor blk.15.ffn_norm.weight
+0.00.312.782 D create_tensor: loading tensor blk.15.ffn_gate.weight
+0.00.312.787 D create_tensor: loading tensor blk.15.ffn_down.weight
+0.00.312.791 D create_tensor: loading tensor blk.15.ffn_up.weight
+0.00.312.798 D create_tensor: loading tensor blk.16.attn_norm.weight
+0.00.312.806 D create_tensor: loading tensor blk.16.attn_q.weight
+0.00.312.813 D create_tensor: loading tensor blk.16.attn_k.weight
+0.00.312.817 D create_tensor: loading tensor blk.16.attn_v.weight
+0.00.312.822 D create_tensor: loading tensor blk.16.attn_q.bias
+0.00.312.827 D create_tensor: loading tensor blk.16.attn_k.bias
+0.00.312.833 D create_tensor: loading tensor blk.16.attn_v.bias
+0.00.312.838 D create_tensor: loading tensor blk.16.attn_output.weight
+0.00.312.842 D create_tensor: loading tensor blk.16.ffn_norm.weight
+0.00.312.847 D create_tensor: loading tensor blk.16.ffn_gate.weight
+0.00.312.854 D create_tensor: loading tensor blk.16.ffn_down.weight
+0.00.312.858 D create_tensor: loading tensor blk.16.ffn_up.weight
+0.00.312.864 D create_tensor: loading tensor blk.17.attn_norm.weight
+0.00.312.873 D create_tensor: loading tensor blk.17.attn_q.weight
+0.00.312.877 D create_tensor: loading tensor blk.17.attn_k.weight
+0.00.312.883 D create_tensor: loading tensor blk.17.attn_v.weight
+0.00.312.890 D create_tensor: loading tensor blk.17.attn_q.bias
+0.00.312.895 D create_tensor: loading tensor blk.17.attn_k.bias
+0.00.312.899 D create_tensor: loading tensor blk.17.attn_v.bias
+0.00.312.904 D create_tensor: loading tensor blk.17.attn_output.weight
+0.00.312.911 D create_tensor: loading tensor blk.17.ffn_norm.weight
+0.00.312.916 D create_tensor: loading tensor blk.17.ffn_gate.weight
+0.00.312.921 D create_tensor: loading tensor blk.17.ffn_down.weight
+0.00.312.929 D create_tensor: loading tensor blk.17.ffn_up.weight
+0.00.312.934 D create_tensor: loading tensor blk.18.attn_norm.weight
+0.00.312.941 D create_tensor: loading tensor blk.18.attn_q.weight
+0.00.312.949 D create_tensor: loading tensor blk.18.attn_k.weight
+0.00.312.954 D create_tensor: loading tensor blk.18.attn_v.weight
+0.00.312.958 D create_tensor: loading tensor blk.18.attn_q.bias
+0.00.312.963 D create_tensor: loading tensor blk.18.attn_k.bias
+0.00.312.970 D create_tensor: loading tensor blk.18.attn_v.bias
+0.00.312.975 D create_tensor: loading tensor blk.18.attn_output.weight
+0.00.312.979 D create_tensor: loading tensor blk.18.ffn_norm.weight
+0.00.312.987 D create_tensor: loading tensor blk.18.ffn_gate.weight
+0.00.312.993 D create_tensor: loading tensor blk.18.ffn_down.weight
+0.00.312.999 D create_tensor: loading tensor blk.18.ffn_up.weight
+0.00.313.007 D create_tensor: loading tensor blk.19.attn_norm.weight
+0.00.313.014 D create_tensor: loading tensor blk.19.attn_q.weight
+0.00.313.019 D create_tensor: loading tensor blk.19.attn_k.weight
+0.00.313.027 D create_tensor: loading tensor blk.19.attn_v.weight
+0.00.313.032 D create_tensor: loading tensor blk.19.attn_q.bias
+0.00.313.036 D create_tensor: loading tensor blk.19.attn_k.bias
+0.00.313.044 D create_tensor: loading tensor blk.19.attn_v.bias
+0.00.313.049 D create_tensor: loading tensor blk.19.attn_output.weight
+0.00.313.054 D create_tensor: loading tensor blk.19.ffn_norm.weight
+0.00.313.059 D create_tensor: loading tensor blk.19.ffn_gate.weight
+0.00.313.068 D create_tensor: loading tensor blk.19.ffn_down.weight
+0.00.313.073 D create_tensor: loading tensor blk.19.ffn_up.weight
+0.00.313.078 D create_tensor: loading tensor blk.20.attn_norm.weight
+0.00.313.085 D create_tensor: loading tensor blk.20.attn_q.weight
+0.00.313.093 D create_tensor: loading tensor blk.20.attn_k.weight
+0.00.313.098 D create_tensor: loading tensor blk.20.attn_v.weight
+0.00.313.105 D create_tensor: loading tensor blk.20.attn_q.bias
+0.00.313.110 D create_tensor: loading tensor blk.20.attn_k.bias
+0.00.313.114 D create_tensor: loading tensor blk.20.attn_v.bias
+0.00.313.121 D create_tensor: loading tensor blk.20.attn_output.weight
+0.00.313.127 D create_tensor: loading tensor blk.20.ffn_norm.weight
+0.00.313.133 D create_tensor: loading tensor blk.20.ffn_gate.weight
+0.00.313.137 D create_tensor: loading tensor blk.20.ffn_down.weight
+0.00.313.145 D create_tensor: loading tensor blk.20.ffn_up.weight
+0.00.313.150 D create_tensor: loading tensor blk.21.attn_norm.weight
+0.00.313.156 D create_tensor: loading tensor blk.21.attn_q.weight
+0.00.313.164 D create_tensor: loading tensor blk.21.attn_k.weight
+0.00.313.169 D create_tensor: loading tensor blk.21.attn_v.weight
+0.00.313.173 D create_tensor: loading tensor blk.21.attn_q.bias
+0.00.313.178 D create_tensor: loading tensor blk.21.attn_k.bias
+0.00.313.185 D create_tensor: loading tensor blk.21.attn_v.bias
+0.00.313.190 D create_tensor: loading tensor blk.21.attn_output.weight
+0.00.313.197 D create_tensor: loading tensor blk.21.ffn_norm.weight
+0.00.313.204 D create_tensor: loading tensor blk.21.ffn_gate.weight
+0.00.313.208 D create_tensor: loading tensor blk.21.ffn_down.weight
+0.00.313.213 D create_tensor: loading tensor blk.21.ffn_up.weight
+0.00.313.221 D create_tensor: loading tensor blk.22.attn_norm.weight
+0.00.313.228 D create_tensor: loading tensor blk.22.attn_q.weight
+0.00.313.233 D create_tensor: loading tensor blk.22.attn_k.weight
+0.00.313.237 D create_tensor: loading tensor blk.22.attn_v.weight
+0.00.313.245 D create_tensor: loading tensor blk.22.attn_q.bias
+0.00.313.249 D create_tensor: loading tensor blk.22.attn_k.bias
+0.00.313.254 D create_tensor: loading tensor blk.22.attn_v.bias
+0.00.313.260 D create_tensor: loading tensor blk.22.attn_output.weight
+0.00.313.267 D create_tensor: loading tensor blk.22.ffn_norm.weight
+0.00.313.272 D create_tensor: loading tensor blk.22.ffn_gate.weight
+0.00.313.280 D create_tensor: loading tensor blk.22.ffn_down.weight
+0.00.313.286 D create_tensor: loading tensor blk.22.ffn_up.weight
+0.00.313.291 D create_tensor: loading tensor blk.23.attn_norm.weight
+0.00.313.298 D create_tensor: loading tensor blk.23.attn_q.weight
+0.00.313.305 D create_tensor: loading tensor blk.23.attn_k.weight
+0.00.313.310 D create_tensor: loading tensor blk.23.attn_v.weight
+0.00.313.316 D create_tensor: loading tensor blk.23.attn_q.bias
+0.00.313.323 D create_tensor: loading tensor blk.23.attn_k.bias
+0.00.313.329 D create_tensor: loading tensor blk.23.attn_v.bias
+0.00.313.334 D create_tensor: loading tensor blk.23.attn_output.weight
+0.00.313.341 D create_tensor: loading tensor blk.23.ffn_norm.weight
+0.00.313.347 D create_tensor: loading tensor blk.23.ffn_gate.weight
+0.00.313.352 D create_tensor: loading tensor blk.23.ffn_down.weight
+0.00.313.357 D create_tensor: loading tensor blk.23.ffn_up.weight
+0.00.313.365 D create_tensor: loading tensor blk.24.attn_norm.weight
+0.00.313.372 D create_tensor: loading tensor blk.24.attn_q.weight
+0.00.313.380 D create_tensor: loading tensor blk.24.attn_k.weight
+0.00.313.385 D create_tensor: loading tensor blk.24.attn_v.weight
+0.00.313.390 D create_tensor: loading tensor blk.24.attn_q.bias
+0.00.313.397 D create_tensor: loading tensor blk.24.attn_k.bias
+0.00.313.405 D create_tensor: loading tensor blk.24.attn_v.bias
+0.00.313.411 D create_tensor: loading tensor blk.24.attn_output.weight
+0.00.313.418 D create_tensor: loading tensor blk.24.ffn_norm.weight
+0.00.313.423 D create_tensor: loading tensor blk.24.ffn_gate.weight
+0.00.313.429 D create_tensor: loading tensor blk.24.ffn_down.weight
+0.00.313.436 D create_tensor: loading tensor blk.24.ffn_up.weight
+0.00.313.441 D create_tensor: loading tensor blk.25.attn_norm.weight
+0.00.313.451 D create_tensor: loading tensor blk.25.attn_q.weight
+0.00.313.456 D create_tensor: loading tensor blk.25.attn_k.weight
+0.00.313.464 D create_tensor: loading tensor blk.25.attn_v.weight
+0.00.313.470 D create_tensor: loading tensor blk.25.attn_q.bias
+0.00.313.478 D create_tensor: loading tensor blk.25.attn_k.bias
+0.00.313.484 D create_tensor: loading tensor blk.25.attn_v.bias
+0.00.313.491 D create_tensor: loading tensor blk.25.attn_output.weight
+0.00.313.496 D create_tensor: loading tensor blk.25.ffn_norm.weight
+0.00.313.502 D create_tensor: loading tensor blk.25.ffn_gate.weight
+0.00.313.509 D create_tensor: loading tensor blk.25.ffn_down.weight
+0.00.313.515 D create_tensor: loading tensor blk.25.ffn_up.weight
+0.00.313.521 D create_tensor: loading tensor blk.26.attn_norm.weight
+0.00.313.531 D create_tensor: loading tensor blk.26.attn_q.weight
+0.00.313.539 D create_tensor: loading tensor blk.26.attn_k.weight
+0.00.313.544 D create_tensor: loading tensor blk.26.attn_v.weight
+0.00.313.554 D create_tensor: loading tensor blk.26.attn_q.bias
+0.00.313.559 D create_tensor: loading tensor blk.26.attn_k.bias
+0.00.313.566 D create_tensor: loading tensor blk.26.attn_v.bias
+0.00.313.571 D create_tensor: loading tensor blk.26.attn_output.weight
+0.00.313.579 D create_tensor: loading tensor blk.26.ffn_norm.weight
+0.00.313.587 D create_tensor: loading tensor blk.26.ffn_gate.weight
+0.00.313.592 D create_tensor: loading tensor blk.26.ffn_down.weight
+0.00.313.599 D create_tensor: loading tensor blk.26.ffn_up.weight
+0.00.313.605 D create_tensor: loading tensor blk.27.attn_norm.weight
+0.00.313.616 D create_tensor: loading tensor blk.27.attn_q.weight
+0.00.313.624 D create_tensor: loading tensor blk.27.attn_k.weight
+0.00.313.630 D create_tensor: loading tensor blk.27.attn_v.weight
+0.00.313.639 D create_tensor: loading tensor blk.27.attn_q.bias
+0.00.313.644 D create_tensor: loading tensor blk.27.attn_k.bias
+0.00.313.650 D create_tensor: loading tensor blk.27.attn_v.bias
+0.00.313.658 D create_tensor: loading tensor blk.27.attn_output.weight
+0.00.313.664 D create_tensor: loading tensor blk.27.ffn_norm.weight
+0.00.313.672 D create_tensor: loading tensor blk.27.ffn_gate.weight
+0.00.313.678 D create_tensor: loading tensor blk.27.ffn_down.weight
+0.00.313.684 D create_tensor: loading tensor blk.27.ffn_up.weight
+0.00.314.273 D done_getting_tensors: tensor 'token_embd.weight' (q4_K) (and 338 others) cannot be used with preferred buffer type CPU_REPACK, using CPU instead
+0.00.314.320 I load_tensors: offloading 0 repeating layers to GPU
+0.00.314.321 I load_tensors: offloaded 0/29 layers to GPU
+0.00.314.323 I load_tensors:          CPU model buffer size =     0.00 MiB
+0.00.315.898 I llama_context: constructing llama_context
+0.00.315.905 I llama_context: n_seq_max     = 1
+0.00.315.906 I llama_context: n_ctx         = 512
+0.00.315.906 I llama_context: n_ctx_seq     = 512
+0.00.315.907 I llama_context: n_batch       = 512
+0.00.315.907 I llama_context: n_ubatch      = 512
+0.00.315.908 I llama_context: causal_attn   = 1
+0.00.315.909 I llama_context: flash_attn    = auto
+0.00.315.910 I llama_context: kv_unified    = false
+0.00.315.911 I llama_context: freq_base     = 1000000.0
+0.00.315.912 I llama_context: freq_scale    = 1
+0.00.315.912 I llama_context: n_rs_seq      = 0
+0.00.315.913 I llama_context: n_outputs_max = 1
+0.00.315.913 W llama_context: n_ctx_seq (512) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+0.00.315.917 D set_abort_callback: call
+0.00.316.066 I llama_context:        CPU  output buffer size =     0.58 MiB
+0.00.316.099 D llama_kv_cache: layer   0: dev = CPU
+0.00.316.125 D llama_kv_cache: layer   1: dev = CPU
+0.00.316.127 D llama_kv_cache: layer   2: dev = CPU
+0.00.316.129 D llama_kv_cache: layer   3: dev = CPU
+0.00.316.130 D llama_kv_cache: layer   4: dev = CPU
+0.00.316.132 D llama_kv_cache: layer   5: dev = CPU
+0.00.316.133 D llama_kv_cache: layer   6: dev = CPU
+0.00.316.134 D llama_kv_cache: layer   7: dev = CPU
+0.00.316.135 D llama_kv_cache: layer   8: dev = CPU
+0.00.316.138 D llama_kv_cache: layer   9: dev = CPU
+0.00.316.139 D llama_kv_cache: layer  10: dev = CPU
+0.00.316.140 D llama_kv_cache: layer  11: dev = CPU
+0.00.316.141 D llama_kv_cache: layer  12: dev = CPU
+0.00.316.143 D llama_kv_cache: layer  13: dev = CPU
+0.00.316.144 D llama_kv_cache: layer  14: dev = CPU
+0.00.316.145 D llama_kv_cache: layer  15: dev = CPU
+0.00.316.146 D llama_kv_cache: layer  16: dev = CPU
+0.00.316.148 D llama_kv_cache: layer  17: dev = CPU
+0.00.316.149 D llama_kv_cache: layer  18: dev = CPU
+0.00.316.150 D llama_kv_cache: layer  19: dev = CPU
+0.00.316.151 D llama_kv_cache: layer  20: dev = CPU
+0.00.316.152 D llama_kv_cache: layer  21: dev = CPU
+0.00.316.153 D llama_kv_cache: layer  22: dev = CPU
+0.00.316.154 D llama_kv_cache: layer  23: dev = CPU
+0.00.316.156 D llama_kv_cache: layer  24: dev = CPU
+0.00.316.157 D llama_kv_cache: layer  25: dev = CPU
+0.00.316.158 D llama_kv_cache: layer  26: dev = CPU
+0.00.316.159 D llama_kv_cache: layer  27: dev = CPU
+0.00.316.162 I llama_kv_cache:        CPU KV buffer size =     0.00 MiB
+0.00.316.164 I llama_kv_cache: size =   28.00 MiB (   512 cells,  28 layers,  1/1 seqs), K (f16):   14.00 MiB, V (f16):   14.00 MiB
+0.00.316.166 I llama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128
+0.00.316.183 I llama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128
+0.00.316.185 D llama_context: enumerating backends
+0.00.316.186 D llama_context: backend_ptrs.size() = 1
+0.00.316.186 I sched_reserve: reserving ...
+0.00.316.187 D sched_reserve: max_nodes = 2712
+0.00.316.798 D sched_reserve: reserving full memory module
+0.00.316.806 D sched_reserve: worst-case: n_tokens = 512, n_seqs = 1, n_outputs = 1
+0.00.316.807 D graph_reserve: reserving a graph for ubatch with n_tokens =    1, n_seqs =  1, n_outputs =    1
+0.00.317.145 I sched_reserve: Flash Attention was auto, set to enabled
+0.00.317.150 I sched_reserve: resolving fused Gated Delta Net support:
+0.00.317.151 D graph_reserve: reserving a graph for ubatch with n_tokens =    1, n_seqs =  1, n_outputs =    1
+0.00.317.445 I sched_reserve: fused Gated Delta Net (autoregressive) enabled
+0.00.317.449 D graph_reserve: reserving a graph for ubatch with n_tokens =   16, n_seqs =  1, n_outputs =   16
+0.00.317.733 I sched_reserve: fused Gated Delta Net (chunked) enabled
+0.00.317.737 D graph_reserve: reserving a graph for ubatch with n_tokens =  512, n_seqs =  1, n_outputs =    1
+0.00.318.267 D graph_reserve: reserving a graph for ubatch with n_tokens =    1, n_seqs =  1, n_outputs =    1
+0.00.318.555 D graph_reserve: reserving a graph for ubatch with n_tokens =  512, n_seqs =  1, n_outputs =    1
+0.00.318.891 I sched_reserve:        CPU compute buffer size =   139.51 MiB
+0.00.318.895 I sched_reserve: graph nodes  = 958
+0.00.318.896 I sched_reserve: graph splits = 1
+0.00.318.897 I sched_reserve: reserve took 2.71 ms, sched copies = 1
+0.00.319.107 I common_memory_breakdown_print: | memory breakdown [MiB] | total   free    self   model   context   compute    unaccounted |
+0.00.319.112 I common_memory_breakdown_print: |   - Host               |                 4627 =  4460 +      28 +     139                |
+0.00.359.678 I common_params_fit_impl: projected to use 4627 MiB of host memory vs. 11247 MiB of total host memory
+0.00.359.685 I common_params_fit_impl: will leave 6619 >= 1024 MiB of system memory, no changes needed
+0.00.359.687 I common_fit_params: successfully fit params to free device memory
+0.00.359.692 I common_fit_params: fitting params to free memory took 0.34 seconds
+0.00.399.371 I llama_model_loader: loaded meta data with 29 key-value pairs and 339 tensors from /data/data/com.termux/files/home/models/qwen-coder-7b.gguf (version GGUF V3 (latest))
+0.00.399.390 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+0.00.399.393 I llama_model_loader: - kv   0:                       general.architecture str              = qwen2
+0.00.399.394 I llama_model_loader: - kv   1:                               general.type str              = model
+0.00.399.396 I llama_model_loader: - kv   2:                               general.name str              = Qwen2.5 Coder 7B Instruct GGUF
+0.00.399.397 I llama_model_loader: - kv   3:                           general.finetune str              = Instruct-GGUF
+0.00.399.397 I llama_model_loader: - kv   4:                           general.basename str              = Qwen2.5-Coder
+0.00.399.398 I llama_model_loader: - kv   5:                         general.size_label str              = 7B
+0.00.399.400 I llama_model_loader: - kv   6:                          qwen2.block_count u32              = 28
+0.00.399.401 I llama_model_loader: - kv   7:                       qwen2.context_length u32              = 131072
+0.00.399.402 I llama_model_loader: - kv   8:                     qwen2.embedding_length u32              = 3584
+0.00.399.403 I llama_model_loader: - kv   9:                  qwen2.feed_forward_length u32              = 18944
+0.00.399.403 I llama_model_loader: - kv  10:                 qwen2.attention.head_count u32              = 28
+0.00.399.404 I llama_model_loader: - kv  11:              qwen2.attention.head_count_kv u32              = 4
+0.00.399.408 I llama_model_loader: - kv  12:                       qwen2.rope.freq_base f32              = 1000000.000000
+0.00.399.411 I llama_model_loader: - kv  13:     qwen2.attention.layer_norm_rms_epsilon f32              = 0.000001
+0.00.399.412 I llama_model_loader: - kv  14:                          general.file_type u32              = 15
+0.00.399.413 I llama_model_loader: - kv  15:                       tokenizer.ggml.model str              = gpt2
+0.00.399.413 I llama_model_loader: - kv  16:                         tokenizer.ggml.pre str              = qwen2
+0.00.421.929 I llama_model_loader: - kv  17:                      tokenizer.ggml.tokens arr[str,152064]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+0.00.428.558 I llama_model_loader: - kv  18:                  tokenizer.ggml.token_type arr[i32,152064]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+0.00.451.037 I llama_model_loader: - kv  19:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+0.00.451.048 I llama_model_loader: - kv  20:                tokenizer.ggml.eos_token_id u32              = 151645
+0.00.451.049 I llama_model_loader: - kv  21:            tokenizer.ggml.padding_token_id u32              = 151643
+0.00.451.050 I llama_model_loader: - kv  22:                tokenizer.ggml.bos_token_id u32              = 151643
+0.00.451.051 I llama_model_loader: - kv  23:               tokenizer.ggml.add_bos_token bool             = false
+0.00.451.055 I llama_model_loader: - kv  24:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+0.00.451.056 I llama_model_loader: - kv  25:               general.quantization_version u32              = 2
+0.00.451.057 I llama_model_loader: - kv  26:                                   split.no u16              = 0
+0.00.451.058 I llama_model_loader: - kv  27:                                split.count u16              = 0
+0.00.451.059 I llama_model_loader: - kv  28:                        split.tensors.count i32              = 339
+0.00.451.082 I llama_model_loader: - type  f32:  141 tensors
+0.00.451.083 I llama_model_loader: - type q4_K:  169 tensors
+0.00.451.084 I llama_model_loader: - type q6_K:   29 tensors
+0.00.451.086 I print_info: file format = GGUF V3 (latest)
+0.00.451.088 I print_info: file type   = Q4_K - Medium
+0.00.451.091 I print_info: file size   = 4.36 GiB (4.91 BPW) 
+0.00.548.441 D init_tokenizer: initializing tokenizer for type 2
+0.00.574.391 I load: 0 unused tokens
+0.00.574.419 D load: control token: 151659 '<|fim_prefix|>' is not marked as EOG
+0.00.574.420 D load: control token: 151656 '<|video_pad|>' is not marked as EOG
+0.00.574.421 D load: control token: 151655 '<|image_pad|>' is not marked as EOG
+0.00.574.422 D load: control token: 151653 '<|vision_end|>' is not marked as EOG
+0.00.574.423 D load: control token: 151652 '<|vision_start|>' is not marked as EOG
+0.00.574.423 D load: control token: 151651 '<|quad_end|>' is not marked as EOG
+0.00.574.446 D load: control token: 151649 '<|box_end|>' is not marked as EOG
+0.00.574.447 D load: control token: 151648 '<|box_start|>' is not marked as EOG
+0.00.574.448 D load: control token: 151646 '<|object_ref_start|>' is not marked as EOG
+0.00.574.448 D load: control token: 151644 '<|im_start|>' is not marked as EOG
+0.00.574.861 D load: control token: 151661 '<|fim_suffix|>' is not marked as EOG
+0.00.574.913 D load: control token: 151647 '<|object_ref_end|>' is not marked as EOG
+0.00.575.509 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.575.672 D load: control token: 151660 '<|fim_middle|>' is not marked as EOG
+0.00.576.095 D load: control token: 151654 '<|vision_pad|>' is not marked as EOG
+0.00.576.353 D load: control token: 151650 '<|quad_start|>' is not marked as EOG
+0.00.608.822 I load: printing all EOG tokens:
+0.00.608.830 I load:   - 128247 ('</s>')
+0.00.608.832 I load:   - 151643 ('<|endoftext|>')
+0.00.608.832 I load:   - 151645 ('<|im_end|>')
+0.00.608.833 I load:   - 151662 ('<|fim_pad|>')
+0.00.608.834 I load:   - 151663 ('<|repo_name|>')
+0.00.608.835 I load:   - 151664 ('<|file_sep|>')
+0.00.609.073 I load: special tokens cache size = 23
+0.00.657.881 I load: token to piece cache size = 0.9310 MB
+0.00.657.899 I print_info: arch                  = qwen2
+0.00.657.900 I print_info: vocab_only            = 0
+0.00.657.901 I print_info: no_alloc              = 0
+0.00.657.902 I print_info: n_ctx_train           = 131072
+0.00.657.903 I print_info: n_embd_inp            = 3584
+0.00.657.904 I print_info: n_embd                = 3584
+0.00.657.926 I print_info: n_embd_out            = 3584
+0.00.657.927 I print_info: n_layer               = 28
+0.00.657.927 I print_info: n_layer_all           = 28
+0.00.657.937 I print_info: n_head                = 28
+0.00.657.939 I print_info: n_head_kv             = 4
+0.00.657.939 I print_info: n_rot                 = 128
+0.00.657.939 I print_info: n_swa                 = 0
+0.00.657.940 I print_info: is_swa_any            = 0
+0.00.657.941 I print_info: n_embd_head_k         = 128
+0.00.657.941 I print_info: n_embd_head_v         = 128
+0.00.657.942 I print_info: n_gqa                 = 7
+0.00.657.943 I print_info: n_embd_k_gqa          = 512
+0.00.657.944 I print_info: n_embd_v_gqa          = 512
+0.00.657.946 I print_info: f_norm_eps            = 0.0e+00
+0.00.657.946 I print_info: f_norm_rms_eps        = 1.0e-06
+0.00.657.947 I print_info: f_clamp_kqv           = 0.0e+00
+0.00.657.947 I print_info: f_max_alibi_bias      = 0.0e+00
+0.00.657.948 I print_info: f_logit_scale         = 0.0e+00
+0.00.657.948 I print_info: f_attn_scale          = 0.0e+00
+0.00.657.949 I print_info: f_attn_value_scale    = 0.0000
+0.00.657.950 I print_info: n_ff                  = 18944
+0.00.657.950 I print_info: n_expert              = 0
+0.00.657.951 I print_info: n_expert_used         = 0
+0.00.657.951 I print_info: n_expert_groups       = 0
+0.00.657.952 I print_info: n_group_used          = 0
+0.00.657.952 I print_info: causal attn           = 1
+0.00.657.953 I print_info: pooling type          = -1
+0.00.657.953 I print_info: rope type             = 2
+0.00.657.953 I print_info: rope scaling          = linear
+0.00.657.954 I print_info: freq_base_train       = 1000000.0
+0.00.657.954 I print_info: freq_scale_train      = 1
+0.00.657.955 I print_info: n_ctx_orig_yarn       = 131072
+0.00.657.955 I print_info: rope_yarn_log_mul     = 0.0000
+0.00.657.956 I print_info: rope_finetuned        = unknown
+0.00.657.957 I print_info: model type            = 7B
+0.00.657.957 I print_info: model params          = 7.62 B
+0.00.657.958 I print_info: general.name          = Qwen2.5 Coder 7B Instruct GGUF
+0.00.657.959 I print_info: vocab type            = BPE
+0.00.657.960 I print_info: n_vocab               = 152064
+0.00.657.960 I print_info: n_merges              = 151387
+0.00.657.961 I print_info: BOS token             = 151643 '<|endoftext|>'
+0.00.657.961 I print_info: EOS token             = 151645 '<|im_end|>'
+0.00.657.962 I print_info: EOT token             = 151645 '<|im_end|>'
+0.00.657.962 I print_info: PAD token             = 151643 '<|endoftext|>'
+0.00.657.963 I print_info: LF token              = 198 'Ċ'
+0.00.657.963 I print_info: FIM PRE token         = 151659 '<|fim_prefix|>'
+0.00.657.964 I print_info: FIM SUF token         = 151661 '<|fim_suffix|>'
+0.00.657.964 I print_info: FIM MID token         = 151660 '<|fim_middle|>'
+0.00.657.965 I print_info: FIM PAD token         = 151662 '<|fim_pad|>'
+0.00.657.965 I print_info: FIM REP token         = 151663 '<|repo_name|>'
+0.00.657.966 I print_info: FIM SEP token         = 151664 '<|file_sep|>'
+0.00.657.966 I print_info: EOG token             = 128247 '</s>'
+0.00.657.966 I print_info: EOG token             = 151643 '<|endoftext|>'
+0.00.657.967 I print_info: EOG token             = 151645 '<|im_end|>'
+0.00.657.967 I print_info: EOG token             = 151662 '<|fim_pad|>'
+0.00.657.967 I print_info: EOG token             = 151663 '<|repo_name|>'
+0.00.657.968 I print_info: EOG token             = 151664 '<|file_sep|>'
+0.00.657.968 I print_info: max token length      = 256
+0.00.657.969 I load_tensors: loading model tensors, this can take a while... (mmap = true, direct_io = false)
+0.00.657.976 D load_tensors: layer   0 assigned to device CPU, is_swa = 0
+0.00.657.976 D load_tensors: layer   1 assigned to device CPU, is_swa = 0
+0.00.657.977 D load_tensors: layer   2 assigned to device CPU, is_swa = 0
+0.00.657.977 D load_tensors: layer   3 assigned to device CPU, is_swa = 0
+0.00.657.990 D load_tensors: layer   4 assigned to device CPU, is_swa = 0
+0.00.657.991 D load_tensors: layer   5 assigned to device CPU, is_swa = 0
+0.00.657.992 D load_tensors: layer   6 assigned to device CPU, is_swa = 0
+0.00.657.992 D load_tensors: layer   7 assigned to device CPU, is_swa = 0
+0.00.657.992 D load_tensors: layer   8 assigned to device CPU, is_swa = 0
+0.00.657.993 D load_tensors: layer   9 assigned to device CPU, is_swa = 0
+0.00.657.993 D load_tensors: layer  10 assigned to device CPU, is_swa = 0
+0.00.657.993 D load_tensors: layer  11 assigned to device CPU, is_swa = 0
+0.00.657.994 D load_tensors: layer  12 assigned to device CPU, is_swa = 0
+0.00.657.994 D load_tensors: layer  13 assigned to device CPU, is_swa = 0
+0.00.657.995 D load_tensors: layer  14 assigned to device CPU, is_swa = 0
+0.00.657.995 D load_tensors: layer  15 assigned to device CPU, is_swa = 0
+0.00.657.995 D load_tensors: layer  16 assigned to device CPU, is_swa = 0
+0.00.657.996 D load_tensors: layer  17 assigned to device CPU, is_swa = 0
+0.00.657.996 D load_tensors: layer  18 assigned to device CPU, is_swa = 0
+0.00.657.997 D load_tensors: layer  19 assigned to device CPU, is_swa = 0
+0.00.657.997 D load_tensors: layer  20 assigned to device CPU, is_swa = 0
+0.00.657.997 D load_tensors: layer  21 assigned to device CPU, is_swa = 0
+0.00.657.998 D load_tensors: layer  22 assigned to device CPU, is_swa = 0
+0.00.657.998 D load_tensors: layer  23 assigned to device CPU, is_swa = 0
+0.00.657.998 D load_tensors: layer  24 assigned to device CPU, is_swa = 0
+0.00.657.999 D load_tensors: layer  25 assigned to device CPU, is_swa = 0
+0.00.657.999 D load_tensors: layer  26 assigned to device CPU, is_swa = 0
+0.00.658.000 D load_tensors: layer  27 assigned to device CPU, is_swa = 0
+0.00.658.000 D load_tensors: layer  28 assigned to device CPU, is_swa = 0
+0.00.658.033 D create_tensor: loading tensor token_embd.weight
+0.00.658.041 D create_tensor: loading tensor output_norm.weight
+0.00.658.047 D create_tensor: loading tensor output.weight
+0.00.658.053 D create_tensor: loading tensor blk.0.attn_norm.weight
+0.00.658.061 D create_tensor: loading tensor blk.0.attn_q.weight
+0.00.658.065 D create_tensor: loading tensor blk.0.attn_k.weight
+0.00.658.070 D create_tensor: loading tensor blk.0.attn_v.weight
+0.00.658.077 D create_tensor: loading tensor blk.0.attn_q.bias
+0.00.658.081 D create_tensor: loading tensor blk.0.attn_k.bias
+0.00.658.085 D create_tensor: loading tensor blk.0.attn_v.bias
+0.00.658.090 D create_tensor: loading tensor blk.0.attn_output.weight
+0.00.658.095 D create_tensor: loading tensor blk.0.ffn_norm.weight
+0.00.658.100 D create_tensor: loading tensor blk.0.ffn_gate.weight
+0.00.658.105 D create_tensor: loading tensor blk.0.ffn_down.weight
+0.00.658.109 D create_tensor: loading tensor blk.0.ffn_up.weight
+0.00.658.114 D create_tensor: loading tensor blk.1.attn_norm.weight
+0.00.658.120 D create_tensor: loading tensor blk.1.attn_q.weight
+0.00.658.124 D create_tensor: loading tensor blk.1.attn_k.weight
+0.00.658.130 D create_tensor: loading tensor blk.1.attn_v.weight
+0.00.658.134 D create_tensor: loading tensor blk.1.attn_q.bias
+0.00.658.138 D create_tensor: loading tensor blk.1.attn_k.bias
+0.00.658.142 D create_tensor: loading tensor blk.1.attn_v.bias
+0.00.658.146 D create_tensor: loading tensor blk.1.attn_output.weight
+0.00.658.151 D create_tensor: loading tensor blk.1.ffn_norm.weight
+0.00.658.155 D create_tensor: loading tensor blk.1.ffn_gate.weight
+0.00.658.159 D create_tensor: loading tensor blk.1.ffn_down.weight
+0.00.658.163 D create_tensor: loading tensor blk.1.ffn_up.weight
+0.00.658.168 D create_tensor: loading tensor blk.2.attn_norm.weight
+0.00.658.174 D create_tensor: loading tensor blk.2.attn_q.weight
+0.00.658.180 D create_tensor: loading tensor blk.2.attn_k.weight
+0.00.658.185 D create_tensor: loading tensor blk.2.attn_v.weight
+0.00.658.190 D create_tensor: loading tensor blk.2.attn_q.bias
+0.00.658.194 D create_tensor: loading tensor blk.2.attn_k.bias
+0.00.658.198 D create_tensor: loading tensor blk.2.attn_v.bias
+0.00.658.202 D create_tensor: loading tensor blk.2.attn_output.weight
+0.00.658.207 D create_tensor: loading tensor blk.2.ffn_norm.weight
+0.00.658.211 D create_tensor: loading tensor blk.2.ffn_gate.weight
+0.00.658.215 D create_tensor: loading tensor blk.2.ffn_down.weight
+0.00.658.219 D create_tensor: loading tensor blk.2.ffn_up.weight
+0.00.658.224 D create_tensor: loading tensor blk.3.attn_norm.weight
+0.00.658.231 D create_tensor: loading tensor blk.3.attn_q.weight
+0.00.658.235 D create_tensor: loading tensor blk.3.attn_k.weight
+0.00.658.239 D create_tensor: loading tensor blk.3.attn_v.weight
+0.00.658.244 D create_tensor: loading tensor blk.3.attn_q.bias
+0.00.658.247 D create_tensor: loading tensor blk.3.attn_k.bias
+0.00.658.251 D create_tensor: loading tensor blk.3.attn_v.bias
+0.00.658.256 D create_tensor: loading tensor blk.3.attn_output.weight
+0.00.658.260 D create_tensor: loading tensor blk.3.ffn_norm.weight
+0.00.658.281 D create_tensor: loading tensor blk.3.ffn_gate.weight
+0.00.658.286 D create_tensor: loading tensor blk.3.ffn_down.weight
+0.00.658.291 D create_tensor: loading tensor blk.3.ffn_up.weight
+0.00.658.297 D create_tensor: loading tensor blk.4.attn_norm.weight
+0.00.658.303 D create_tensor: loading tensor blk.4.attn_q.weight
+0.00.658.307 D create_tensor: loading tensor blk.4.attn_k.weight
+0.00.658.311 D create_tensor: loading tensor blk.4.attn_v.weight
+0.00.658.316 D create_tensor: loading tensor blk.4.attn_q.bias
+0.00.658.320 D create_tensor: loading tensor blk.4.attn_k.bias
+0.00.658.324 D create_tensor: loading tensor blk.4.attn_v.bias
+0.00.658.328 D create_tensor: loading tensor blk.4.attn_output.weight
+0.00.658.333 D create_tensor: loading tensor blk.4.ffn_norm.weight
+0.00.658.337 D create_tensor: loading tensor blk.4.ffn_gate.weight
+0.00.658.341 D create_tensor: loading tensor blk.4.ffn_down.weight
+0.00.658.345 D create_tensor: loading tensor blk.4.ffn_up.weight
+0.00.658.350 D create_tensor: loading tensor blk.5.attn_norm.weight
+0.00.658.356 D create_tensor: loading tensor blk.5.attn_q.weight
+0.00.658.361 D create_tensor: loading tensor blk.5.attn_k.weight
+0.00.658.365 D create_tensor: loading tensor blk.5.attn_v.weight
+0.00.658.369 D create_tensor: loading tensor blk.5.attn_q.bias
+0.00.658.373 D create_tensor: loading tensor blk.5.attn_k.bias
+0.00.658.377 D create_tensor: loading tensor blk.5.attn_v.bias
+0.00.658.381 D create_tensor: loading tensor blk.5.attn_output.weight
+0.00.658.398 D create_tensor: loading tensor blk.5.ffn_norm.weight
+0.00.658.403 D create_tensor: loading tensor blk.5.ffn_gate.weight
+0.00.658.407 D create_tensor: loading tensor blk.5.ffn_down.weight
+0.00.658.416 D create_tensor: loading tensor blk.5.ffn_up.weight
+0.00.658.421 D create_tensor: loading tensor blk.6.attn_norm.weight
+0.00.658.428 D create_tensor: loading tensor blk.6.attn_q.weight
+0.00.658.432 D create_tensor: loading tensor blk.6.attn_k.weight
+0.00.658.436 D create_tensor: loading tensor blk.6.attn_v.weight
+0.00.658.441 D create_tensor: loading tensor blk.6.attn_q.bias
+0.00.658.445 D create_tensor: loading tensor blk.6.attn_k.bias
+0.00.658.450 D create_tensor: loading tensor blk.6.attn_v.bias
+0.00.658.454 D create_tensor: loading tensor blk.6.attn_output.weight
+0.00.658.459 D create_tensor: loading tensor blk.6.ffn_norm.weight
+0.00.658.463 D create_tensor: loading tensor blk.6.ffn_gate.weight
+0.00.658.469 D create_tensor: loading tensor blk.6.ffn_down.weight
+0.00.658.473 D create_tensor: loading tensor blk.6.ffn_up.weight
+0.00.658.478 D create_tensor: loading tensor blk.7.attn_norm.weight
+0.00.658.484 D create_tensor: loading tensor blk.7.attn_q.weight
+0.00.658.489 D create_tensor: loading tensor blk.7.attn_k.weight
+0.00.658.493 D create_tensor: loading tensor blk.7.attn_v.weight
+0.00.658.498 D create_tensor: loading tensor blk.7.attn_q.bias
+0.00.658.502 D create_tensor: loading tensor blk.7.attn_k.bias
+0.00.658.506 D create_tensor: loading tensor blk.7.attn_v.bias
+0.00.658.511 D create_tensor: loading tensor blk.7.attn_output.weight
+0.00.658.515 D create_tensor: loading tensor blk.7.ffn_norm.weight
+0.00.658.520 D create_tensor: loading tensor blk.7.ffn_gate.weight
+0.00.658.525 D create_tensor: loading tensor blk.7.ffn_down.weight
+0.00.658.530 D create_tensor: loading tensor blk.7.ffn_up.weight
+0.00.658.535 D create_tensor: loading tensor blk.8.attn_norm.weight
+0.00.658.542 D create_tensor: loading tensor blk.8.attn_q.weight
+0.00.658.547 D create_tensor: loading tensor blk.8.attn_k.weight
+0.00.658.551 D create_tensor: loading tensor blk.8.attn_v.weight
+0.00.658.556 D create_tensor: loading tensor blk.8.attn_q.bias
+0.00.658.561 D create_tensor: loading tensor blk.8.attn_k.bias
+0.00.658.565 D create_tensor: loading tensor blk.8.attn_v.bias
+0.00.658.570 D create_tensor: loading tensor blk.8.attn_output.weight
+0.00.658.585 D create_tensor: loading tensor blk.8.ffn_norm.weight
+0.00.658.589 D create_tensor: loading tensor blk.8.ffn_gate.weight
+0.00.658.594 D create_tensor: loading tensor blk.8.ffn_down.weight
+0.00.658.599 D create_tensor: loading tensor blk.8.ffn_up.weight
+0.00.658.604 D create_tensor: loading tensor blk.9.attn_norm.weight
+0.00.658.611 D create_tensor: loading tensor blk.9.attn_q.weight
+0.00.658.616 D create_tensor: loading tensor blk.9.attn_k.weight
+0.00.658.622 D create_tensor: loading tensor blk.9.attn_v.weight
+0.00.658.627 D create_tensor: loading tensor blk.9.attn_q.bias
+0.00.658.632 D create_tensor: loading tensor blk.9.attn_k.bias
+0.00.658.637 D create_tensor: loading tensor blk.9.attn_v.bias
+0.00.658.643 D create_tensor: loading tensor blk.9.attn_output.weight
+0.00.658.648 D create_tensor: loading tensor blk.9.ffn_norm.weight
+0.00.658.653 D create_tensor: loading tensor blk.9.ffn_gate.weight
+0.00.658.657 D create_tensor: loading tensor blk.9.ffn_down.weight
+0.00.658.662 D create_tensor: loading tensor blk.9.ffn_up.weight
+0.00.658.668 D create_tensor: loading tensor blk.10.attn_norm.weight
+0.00.658.707 D create_tensor: loading tensor blk.10.attn_q.weight
+0.00.658.712 D create_tensor: loading tensor blk.10.attn_k.weight
+0.00.658.717 D create_tensor: loading tensor blk.10.attn_v.weight
+0.00.658.722 D create_tensor: loading tensor blk.10.attn_q.bias
+0.00.658.726 D create_tensor: loading tensor blk.10.attn_k.bias
+0.00.658.733 D create_tensor: loading tensor blk.10.attn_v.bias
+0.00.658.737 D create_tensor: loading tensor blk.10.attn_output.weight
+0.00.658.743 D create_tensor: loading tensor blk.10.ffn_norm.weight
+0.00.658.747 D create_tensor: loading tensor blk.10.ffn_gate.weight
+0.00.658.752 D create_tensor: loading tensor blk.10.ffn_down.weight
+0.00.658.757 D create_tensor: loading tensor blk.10.ffn_up.weight
+0.00.658.762 D create_tensor: loading tensor blk.11.attn_norm.weight
+0.00.658.769 D create_tensor: loading tensor blk.11.attn_q.weight
+0.00.658.774 D create_tensor: loading tensor blk.11.attn_k.weight
+0.00.658.779 D create_tensor: loading tensor blk.11.attn_v.weight
+0.00.658.783 D create_tensor: loading tensor blk.11.attn_q.bias
+0.00.658.788 D create_tensor: loading tensor blk.11.attn_k.bias
+0.00.658.794 D create_tensor: loading tensor blk.11.attn_v.bias
+0.00.658.798 D create_tensor: loading tensor blk.11.attn_output.weight
+0.00.658.803 D create_tensor: loading tensor blk.11.ffn_norm.weight
+0.00.658.808 D create_tensor: loading tensor blk.11.ffn_gate.weight
+0.00.658.812 D create_tensor: loading tensor blk.11.ffn_down.weight
+0.00.658.816 D create_tensor: loading tensor blk.11.ffn_up.weight
+0.00.658.821 D create_tensor: loading tensor blk.12.attn_norm.weight
+0.00.658.828 D create_tensor: loading tensor blk.12.attn_q.weight
+0.00.658.833 D create_tensor: loading tensor blk.12.attn_k.weight
+0.00.658.837 D create_tensor: loading tensor blk.12.attn_v.weight
+0.00.658.842 D create_tensor: loading tensor blk.12.attn_q.bias
+0.00.658.847 D create_tensor: loading tensor blk.12.attn_k.bias
+0.00.658.851 D create_tensor: loading tensor blk.12.attn_v.bias
+0.00.658.856 D create_tensor: loading tensor blk.12.attn_output.weight
+0.00.658.861 D create_tensor: loading tensor blk.12.ffn_norm.weight
+0.00.658.865 D create_tensor: loading tensor blk.12.ffn_gate.weight
+0.00.658.870 D create_tensor: loading tensor blk.12.ffn_down.weight
+0.00.658.875 D create_tensor: loading tensor blk.12.ffn_up.weight
+0.00.658.879 D create_tensor: loading tensor blk.13.attn_norm.weight
+0.00.658.886 D create_tensor: loading tensor blk.13.attn_q.weight
+0.00.658.890 D create_tensor: loading tensor blk.13.attn_k.weight
+0.00.658.895 D create_tensor: loading tensor blk.13.attn_v.weight
+0.00.658.901 D create_tensor: loading tensor blk.13.attn_q.bias
+0.00.658.905 D create_tensor: loading tensor blk.13.attn_k.bias
+0.00.658.910 D create_tensor: loading tensor blk.13.attn_v.bias
+0.00.658.914 D create_tensor: loading tensor blk.13.attn_output.weight
+0.00.658.919 D create_tensor: loading tensor blk.13.ffn_norm.weight
+0.00.658.923 D create_tensor: loading tensor blk.13.ffn_gate.weight
+0.00.658.928 D create_tensor: loading tensor blk.13.ffn_down.weight
+0.00.658.932 D create_tensor: loading tensor blk.13.ffn_up.weight
+0.00.658.938 D create_tensor: loading tensor blk.14.attn_norm.weight
+0.00.658.944 D create_tensor: loading tensor blk.14.attn_q.weight
+0.00.658.949 D create_tensor: loading tensor blk.14.attn_k.weight
+0.00.658.968 D create_tensor: loading tensor blk.14.attn_v.weight
+0.00.658.973 D create_tensor: loading tensor blk.14.attn_q.bias
+0.00.658.978 D create_tensor: loading tensor blk.14.attn_k.bias
+0.00.658.982 D create_tensor: loading tensor blk.14.attn_v.bias
+0.00.658.987 D create_tensor: loading tensor blk.14.attn_output.weight
+0.00.658.992 D create_tensor: loading tensor blk.14.ffn_norm.weight
+0.00.658.996 D create_tensor: loading tensor blk.14.ffn_gate.weight
+0.00.659.000 D create_tensor: loading tensor blk.14.ffn_down.weight
+0.00.659.005 D create_tensor: loading tensor blk.14.ffn_up.weight
+0.00.659.010 D create_tensor: loading tensor blk.15.attn_norm.weight
+0.00.659.016 D create_tensor: loading tensor blk.15.attn_q.weight
+0.00.659.022 D create_tensor: loading tensor blk.15.attn_k.weight
+0.00.659.027 D create_tensor: loading tensor blk.15.attn_v.weight
+0.00.659.031 D create_tensor: loading tensor blk.15.attn_q.bias
+0.00.659.036 D create_tensor: loading tensor blk.15.attn_k.bias
+0.00.659.053 D create_tensor: loading tensor blk.15.attn_v.bias
+0.00.659.057 D create_tensor: loading tensor blk.15.attn_output.weight
+0.00.659.062 D create_tensor: loading tensor blk.15.ffn_norm.weight
+0.00.659.067 D create_tensor: loading tensor blk.15.ffn_gate.weight
+0.00.659.071 D create_tensor: loading tensor blk.15.ffn_down.weight
+0.00.659.075 D create_tensor: loading tensor blk.15.ffn_up.weight
+0.00.659.081 D create_tensor: loading tensor blk.16.attn_norm.weight
+0.00.659.088 D create_tensor: loading tensor blk.16.attn_q.weight
+0.00.659.092 D create_tensor: loading tensor blk.16.attn_k.weight
+0.00.659.097 D create_tensor: loading tensor blk.16.attn_v.weight
+0.00.659.101 D create_tensor: loading tensor blk.16.attn_q.bias
+0.00.659.105 D create_tensor: loading tensor blk.16.attn_k.bias
+0.00.659.110 D create_tensor: loading tensor blk.16.attn_v.bias
+0.00.659.114 D create_tensor: loading tensor blk.16.attn_output.weight
+0.00.659.119 D create_tensor: loading tensor blk.16.ffn_norm.weight
+0.00.659.124 D create_tensor: loading tensor blk.16.ffn_gate.weight
+0.00.659.128 D create_tensor: loading tensor blk.16.ffn_down.weight
+0.00.659.133 D create_tensor: loading tensor blk.16.ffn_up.weight
+0.00.659.139 D create_tensor: loading tensor blk.17.attn_norm.weight
+0.00.659.145 D create_tensor: loading tensor blk.17.attn_q.weight
+0.00.659.150 D create_tensor: loading tensor blk.17.attn_k.weight
+0.00.659.156 D create_tensor: loading tensor blk.17.attn_v.weight
+0.00.659.160 D create_tensor: loading tensor blk.17.attn_q.bias
+0.00.659.164 D create_tensor: loading tensor blk.17.attn_k.bias
+0.00.659.169 D create_tensor: loading tensor blk.17.attn_v.bias
+0.00.659.173 D create_tensor: loading tensor blk.17.attn_output.weight
+0.00.659.191 D create_tensor: loading tensor blk.17.ffn_norm.weight
+0.00.659.196 D create_tensor: loading tensor blk.17.ffn_gate.weight
+0.00.659.200 D create_tensor: loading tensor blk.17.ffn_down.weight
+0.00.659.206 D create_tensor: loading tensor blk.17.ffn_up.weight
+0.00.659.211 D create_tensor: loading tensor blk.18.attn_norm.weight
+0.00.659.218 D create_tensor: loading tensor blk.18.attn_q.weight
+0.00.659.223 D create_tensor: loading tensor blk.18.attn_k.weight
+0.00.659.228 D create_tensor: loading tensor blk.18.attn_v.weight
+0.00.659.232 D create_tensor: loading tensor blk.18.attn_q.bias
+0.00.659.237 D create_tensor: loading tensor blk.18.attn_k.bias
+0.00.659.241 D create_tensor: loading tensor blk.18.attn_v.bias
+0.00.659.246 D create_tensor: loading tensor blk.18.attn_output.weight
+0.00.659.251 D create_tensor: loading tensor blk.18.ffn_norm.weight
+0.00.659.256 D create_tensor: loading tensor blk.18.ffn_gate.weight
+0.00.659.272 D create_tensor: loading tensor blk.18.ffn_down.weight
+0.00.659.279 D create_tensor: loading tensor blk.18.ffn_up.weight
+0.00.659.284 D create_tensor: loading tensor blk.19.attn_norm.weight
+0.00.659.291 D create_tensor: loading tensor blk.19.attn_q.weight
+0.00.659.295 D create_tensor: loading tensor blk.19.attn_k.weight
+0.00.659.300 D create_tensor: loading tensor blk.19.attn_v.weight
+0.00.659.305 D create_tensor: loading tensor blk.19.attn_q.bias
+0.00.659.310 D create_tensor: loading tensor blk.19.attn_k.bias
+0.00.659.315 D create_tensor: loading tensor blk.19.attn_v.bias
+0.00.659.320 D create_tensor: loading tensor blk.19.attn_output.weight
+0.00.659.325 D create_tensor: loading tensor blk.19.ffn_norm.weight
+0.00.659.330 D create_tensor: loading tensor blk.19.ffn_gate.weight
+0.00.659.336 D create_tensor: loading tensor blk.19.ffn_down.weight
+0.00.659.341 D create_tensor: loading tensor blk.19.ffn_up.weight
+0.00.659.346 D create_tensor: loading tensor blk.20.attn_norm.weight
+0.00.659.353 D create_tensor: loading tensor blk.20.attn_q.weight
+0.00.659.358 D create_tensor: loading tensor blk.20.attn_k.weight
+0.00.659.363 D create_tensor: loading tensor blk.20.attn_v.weight
+0.00.659.368 D create_tensor: loading tensor blk.20.attn_q.bias
+0.00.659.372 D create_tensor: loading tensor blk.20.attn_k.bias
+0.00.659.376 D create_tensor: loading tensor blk.20.attn_v.bias
+0.00.659.381 D create_tensor: loading tensor blk.20.attn_output.weight
+0.00.659.387 D create_tensor: loading tensor blk.20.ffn_norm.weight
+0.00.659.393 D create_tensor: loading tensor blk.20.ffn_gate.weight
+0.00.659.397 D create_tensor: loading tensor blk.20.ffn_down.weight
+0.00.659.403 D create_tensor: loading tensor blk.20.ffn_up.weight
+0.00.659.408 D create_tensor: loading tensor blk.21.attn_norm.weight
+0.00.659.415 D create_tensor: loading tensor blk.21.attn_q.weight
+0.00.659.419 D create_tensor: loading tensor blk.21.attn_k.weight
+0.00.659.425 D create_tensor: loading tensor blk.21.attn_v.weight
+0.00.659.430 D create_tensor: loading tensor blk.21.attn_q.bias
+0.00.659.434 D create_tensor: loading tensor blk.21.attn_k.bias
+0.00.659.439 D create_tensor: loading tensor blk.21.attn_v.bias
+0.00.659.444 D create_tensor: loading tensor blk.21.attn_output.weight
+0.00.659.450 D create_tensor: loading tensor blk.21.ffn_norm.weight
+0.00.659.455 D create_tensor: loading tensor blk.21.ffn_gate.weight
+0.00.659.459 D create_tensor: loading tensor blk.21.ffn_down.weight
+0.00.659.464 D create_tensor: loading tensor blk.21.ffn_up.weight
+0.00.659.469 D create_tensor: loading tensor blk.22.attn_norm.weight
+0.00.659.477 D create_tensor: loading tensor blk.22.attn_q.weight
+0.00.659.482 D create_tensor: loading tensor blk.22.attn_k.weight
+0.00.659.486 D create_tensor: loading tensor blk.22.attn_v.weight
+0.00.659.491 D create_tensor: loading tensor blk.22.attn_q.bias
+0.00.659.495 D create_tensor: loading tensor blk.22.attn_k.bias
+0.00.659.500 D create_tensor: loading tensor blk.22.attn_v.bias
+0.00.659.506 D create_tensor: loading tensor blk.22.attn_output.weight
+0.00.659.511 D create_tensor: loading tensor blk.22.ffn_norm.weight
+0.00.659.516 D create_tensor: loading tensor blk.22.ffn_gate.weight
+0.00.659.521 D create_tensor: loading tensor blk.22.ffn_down.weight
+0.00.659.526 D create_tensor: loading tensor blk.22.ffn_up.weight
+0.00.659.532 D create_tensor: loading tensor blk.23.attn_norm.weight
+0.00.659.539 D create_tensor: loading tensor blk.23.attn_q.weight
+0.00.659.544 D create_tensor: loading tensor blk.23.attn_k.weight
+0.00.659.549 D create_tensor: loading tensor blk.23.attn_v.weight
+0.00.659.554 D create_tensor: loading tensor blk.23.attn_q.bias
+0.00.659.559 D create_tensor: loading tensor blk.23.attn_k.bias
+0.00.659.564 D create_tensor: loading tensor blk.23.attn_v.bias
+0.00.659.570 D create_tensor: loading tensor blk.23.attn_output.weight
+0.00.659.575 D create_tensor: loading tensor blk.23.ffn_norm.weight
+0.00.659.580 D create_tensor: loading tensor blk.23.ffn_gate.weight
+0.00.659.585 D create_tensor: loading tensor blk.23.ffn_down.weight
+0.00.659.590 D create_tensor: loading tensor blk.23.ffn_up.weight
+0.00.659.596 D create_tensor: loading tensor blk.24.attn_norm.weight
+0.00.659.603 D create_tensor: loading tensor blk.24.attn_q.weight
+0.00.659.608 D create_tensor: loading tensor blk.24.attn_k.weight
+0.00.659.667 D create_tensor: loading tensor blk.24.attn_v.weight
+0.00.659.672 D create_tensor: loading tensor blk.24.attn_q.bias
+0.00.659.680 D create_tensor: loading tensor blk.24.attn_k.bias
+0.00.659.685 D create_tensor: loading tensor blk.24.attn_v.bias
+0.00.659.690 D create_tensor: loading tensor blk.24.attn_output.weight
+0.00.659.695 D create_tensor: loading tensor blk.24.ffn_norm.weight
+0.00.659.700 D create_tensor: loading tensor blk.24.ffn_gate.weight
+0.00.659.706 D create_tensor: loading tensor blk.24.ffn_down.weight
+0.00.659.711 D create_tensor: loading tensor blk.24.ffn_up.weight
+0.00.659.716 D create_tensor: loading tensor blk.25.attn_norm.weight
+0.00.659.724 D create_tensor: loading tensor blk.25.attn_q.weight
+0.00.659.729 D create_tensor: loading tensor blk.25.attn_k.weight
+0.00.659.734 D create_tensor: loading tensor blk.25.attn_v.weight
+0.00.659.740 D create_tensor: loading tensor blk.25.attn_q.bias
+0.00.659.745 D create_tensor: loading tensor blk.25.attn_k.bias
+0.00.659.750 D create_tensor: loading tensor blk.25.attn_v.bias
+0.00.659.769 D create_tensor: loading tensor blk.25.attn_output.weight
+0.00.659.775 D create_tensor: loading tensor blk.25.ffn_norm.weight
+0.00.659.781 D create_tensor: loading tensor blk.25.ffn_gate.weight
+0.00.659.786 D create_tensor: loading tensor blk.25.ffn_down.weight
+0.00.659.792 D create_tensor: loading tensor blk.25.ffn_up.weight
+0.00.659.797 D create_tensor: loading tensor blk.26.attn_norm.weight
+0.00.659.804 D create_tensor: loading tensor blk.26.attn_q.weight
+0.00.659.810 D create_tensor: loading tensor blk.26.attn_k.weight
+0.00.659.815 D create_tensor: loading tensor blk.26.attn_v.weight
+0.00.659.821 D create_tensor: loading tensor blk.26.attn_q.bias
+0.00.659.826 D create_tensor: loading tensor blk.26.attn_k.bias
+0.00.659.831 D create_tensor: loading tensor blk.26.attn_v.bias
+0.00.659.837 D create_tensor: loading tensor blk.26.attn_output.weight
+0.00.659.842 D create_tensor: loading tensor blk.26.ffn_norm.weight
+0.00.659.847 D create_tensor: loading tensor blk.26.ffn_gate.weight
+0.00.659.852 D create_tensor: loading tensor blk.26.ffn_down.weight
+0.00.659.857 D create_tensor: loading tensor blk.26.ffn_up.weight
+0.00.659.864 D create_tensor: loading tensor blk.27.attn_norm.weight
+0.00.659.872 D create_tensor: loading tensor blk.27.attn_q.weight
+0.00.659.877 D create_tensor: loading tensor blk.27.attn_k.weight
+0.00.659.884 D create_tensor: loading tensor blk.27.attn_v.weight
+0.00.659.889 D create_tensor: loading tensor blk.27.attn_q.bias
+0.00.659.895 D create_tensor: loading tensor blk.27.attn_k.bias
+0.00.659.900 D create_tensor: loading tensor blk.27.attn_v.bias
+0.00.659.905 D create_tensor: loading tensor blk.27.attn_output.weight
+0.00.659.912 D create_tensor: loading tensor blk.27.ffn_norm.weight
+0.00.659.917 D create_tensor: loading tensor blk.27.ffn_gate.weight
+0.00.659.923 D create_tensor: loading tensor blk.27.ffn_down.weight
+0.00.659.929 D create_tensor: loading tensor blk.27.ffn_up.weight
+0.00.660.531 D done_getting_tensors: tensor 'token_embd.weight' (q4_K) (and 338 others) cannot be used with preferred buffer type CPU_REPACK, using CPU instead
+0.03.253.912 I load_tensors: offloading 0 repeating layers to GPU
+0.03.253.923 I load_tensors: offloaded 0/29 layers to GPU
+0.03.253.928 I load_tensors:   CPU_Mapped model buffer size =  4460.45 MiB
+...................................................................................
+0.03.258.651 I common_init_result: added </s> logit bias = -inf
+0.03.258.829 I common_init_result: added <|endoftext|> logit bias = -inf
+0.03.258.850 I common_init_result: added <|im_end|> logit bias = -inf
+0.03.258.852 I common_init_result: added <|fim_pad|> logit bias = -inf
+0.03.258.852 I common_init_result: added <|repo_name|> logit bias = -inf
+0.03.258.854 I common_init_result: added <|file_sep|> logit bias = -inf
+0.03.259.013 I llama_context: constructing llama_context
+0.03.259.021 I llama_context: n_seq_max     = 1
+0.03.259.022 I llama_context: n_ctx         = 512
+0.03.259.023 I llama_context: n_ctx_seq     = 512
+0.03.259.024 I llama_context: n_batch       = 512
+0.03.259.025 I llama_context: n_ubatch      = 512
+0.03.259.026 I llama_context: causal_attn   = 1
+0.03.259.027 I llama_context: flash_attn    = auto
+0.03.259.028 I llama_context: kv_unified    = false
+0.03.259.030 I llama_context: freq_base     = 1000000.0
+0.03.259.031 I llama_context: freq_scale    = 1
+0.03.259.032 I llama_context: n_rs_seq      = 0
+0.03.259.032 I llama_context: n_outputs_max = 1
+0.03.259.033 W llama_context: n_ctx_seq (512) < n_ctx_train (131072) -- the full capacity of the model will not be utilized
+0.03.259.043 D set_abort_callback: call
+0.03.259.240 I llama_context:        CPU  output buffer size =     0.58 MiB
+0.03.259.274 D llama_kv_cache: layer   0: dev = CPU
+0.03.259.287 D llama_kv_cache: layer   1: dev = CPU
+0.03.259.289 D llama_kv_cache: layer   2: dev = CPU
+0.03.259.293 D llama_kv_cache: layer   3: dev = CPU
+0.03.259.295 D llama_kv_cache: layer   4: dev = CPU
+0.03.259.297 D llama_kv_cache: layer   5: dev = CPU
+0.03.259.299 D llama_kv_cache: layer   6: dev = CPU
+0.03.259.300 D llama_kv_cache: layer   7: dev = CPU
+0.03.259.302 D llama_kv_cache: layer   8: dev = CPU
+0.03.259.305 D llama_kv_cache: layer   9: dev = CPU
+0.03.259.306 D llama_kv_cache: layer  10: dev = CPU
+0.03.259.308 D llama_kv_cache: layer  11: dev = CPU
+0.03.259.310 D llama_kv_cache: layer  12: dev = CPU
+0.03.259.312 D llama_kv_cache: layer  13: dev = CPU
+0.03.259.313 D llama_kv_cache: layer  14: dev = CPU
+0.03.259.315 D llama_kv_cache: layer  15: dev = CPU
+0.03.259.316 D llama_kv_cache: layer  16: dev = CPU
+0.03.259.319 D llama_kv_cache: layer  17: dev = CPU
+0.03.259.320 D llama_kv_cache: layer  18: dev = CPU
+0.03.259.322 D llama_kv_cache: layer  19: dev = CPU
+0.03.259.323 D llama_kv_cache: layer  20: dev = CPU
+0.03.259.347 D llama_kv_cache: layer  21: dev = CPU
+0.03.259.350 D llama_kv_cache: layer  22: dev = CPU
+0.03.259.352 D llama_kv_cache: layer  23: dev = CPU
+0.03.259.355 D llama_kv_cache: layer  24: dev = CPU
+0.03.259.356 D llama_kv_cache: layer  25: dev = CPU
+0.03.259.358 D llama_kv_cache: layer  26: dev = CPU
+0.03.259.359 D llama_kv_cache: layer  27: dev = CPU
+0.03.259.391 I llama_kv_cache:        CPU KV buffer size =    28.00 MiB
+0.03.267.251 I llama_kv_cache: size =   28.00 MiB (   512 cells,  28 layers,  1/1 seqs), K (f16):   14.00 MiB, V (f16):   14.00 MiB
+0.03.267.267 I llama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 128
+0.03.267.269 I llama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 128
+0.03.267.274 D llama_context: enumerating backends
+0.03.267.280 D llama_context: backend_ptrs.size() = 1
+0.03.267.282 I sched_reserve: reserving ...
+0.03.267.284 D sched_reserve: max_nodes = 2712
+0.03.267.936 D sched_reserve: reserving full memory module
+0.03.267.948 D sched_reserve: worst-case: n_tokens = 512, n_seqs = 1, n_outputs = 1
+0.03.267.951 D graph_reserve: reserving a graph for ubatch with n_tokens =    1, n_seqs =  1, n_outputs =    1
+0.03.268.479 I sched_reserve: Flash Attention was auto, set to enabled
+0.03.268.486 I sched_reserve: resolving fused Gated Delta Net support:
+0.03.268.487 D graph_reserve: reserving a graph for ubatch with n_tokens =    1, n_seqs =  1, n_outputs =    1
+0.03.268.866 I sched_reserve: fused Gated Delta Net (autoregressive) enabled
+0.03.268.873 D graph_reserve: reserving a graph for ubatch with n_tokens =   16, n_seqs =  1, n_outputs =   16
+0.03.269.276 I sched_reserve: fused Gated Delta Net (chunked) enabled
+0.03.269.282 D graph_reserve: reserving a graph for ubatch with n_tokens =  512, n_seqs =  1, n_outputs =    1
+0.03.269.950 D graph_reserve: reserving a graph for ubatch with n_tokens =    1, n_seqs =  1, n_outputs =    1
+0.03.270.467 D graph_reserve: reserving a graph for ubatch with n_tokens =  512, n_seqs =  1, n_outputs =    1
+0.03.271.094 I sched_reserve:        CPU compute buffer size =   139.51 MiB
+0.03.271.104 I sched_reserve: graph nodes  = 958
+0.03.271.106 I sched_reserve: graph splits = 1
+0.03.271.108 I sched_reserve: reserve took 3.82 ms, sched copies = 1
+0.03.271.304 D set_adapters_lora: adapters = 0x0
+0.03.271.319 D adapters_lora_are_same: adapters = 0x0
+0.03.271.321 I common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.04.536.959 I srv    load_model: initializing slots, n_slots = 1
+0.05.693.036 W common_speculative_init: no implementations specified for speculative decoding
+0.05.693.057 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 512
+0.05.693.059 D slot        reset: id  0 | task -1 | 
+0.05.693.143 I srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+0.05.693.144 I srv    load_model: use `--cache-ram 0` to disable the prompt cache
+0.05.693.145 I srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+0.05.693.146 I srv    load_model: context checkpoints enabled, max = 32, min spacing = 256
+0.05.693.171 I srv          init: idle slots will be saved to prompt cache upon starting a new task
+0.05.693.172 D srv          init: __TEST_TAG_CACHE_IDLE_SLOTS_ENABLED__
+0.05.695.882 D common_chat_templates_apply_jinja: using differential autoparser
+0.05.695.888 D [1m[38;5;126m=== Starting differential analysis ===
+[0m0.05.695.889 D [1m[38;5;214mPhase 1: Reasoning analysis
+[0m0.05.697.284 D [1m[38;5;214mPhase 2: Content analysis
+[0m0.05.708.024 D [1m[38;5;214mPhase 3: Tool call analysis
+[0m0.05.710.303 D 
+--- Reasoning & Content Structure ---
+0.05.710.313 D user_msg_start: <|im_start|>user
+0.05.710.314 D assistant_msg_start: <|im_start|>assistant
+0.05.710.315 D reasoning_mode: NONE
+0.05.710.316 D reasoning_start: ''
+0.05.710.330 D reasoning_end: ''
+0.05.710.332 D content_mode: PLAIN
+0.05.710.332 D content_start: ''
+0.05.710.333 D content_end: ''
+0.05.710.333 D 
+--- Tool Call Structure ---
+0.05.710.334 D tool_mode: JSON_NATIVE
+0.05.710.334 D supports_tools: true
+0.05.710.335 D supports_parallel_calls: true
+0.05.710.335 D tool_section_start: ''
+0.05.710.336 D tool_section_end: ''
+0.05.710.336 D per_call_start: '<tool_call>
+'
+0.05.710.336 D per_call_end: '</tool_call>'
+0.05.710.337 D func_name_prefix: ''
+0.05.710.337 D func_name_suffix: ''
+0.05.710.338 D func_close: ''
+0.05.710.338 D call_id_prefix: ''
+0.05.710.338 D call_id_suffix: ''
+0.05.710.339 D call_id_pos: 'NONE'
+0.05.710.339 D args_start: ''
+0.05.710.339 D args_end: ''
+0.05.710.340 D arg_name_prefix: ''
+0.05.710.340 D arg_name_suffix: ''
+0.05.710.341 D arg_value_prefix: ''
+0.05.710.342 D arg_value_suffix: ''
+0.05.710.342 D name_field: 'name'
+0.05.710.342 D args_field: 'arguments'
+0.05.710.343 D id_field: ''
+0.05.710.352 D gen_id_field: ''
+0.05.710.353 D parameter_order: 'name, arguments'
+0.05.710.354 D [1m[38;5;126m=== Differential analysis complete ===
+[0m0.05.711.351 D common_chat_templates_apply_jinja: generated parser:
+Sequence(Literal(<|im_start|>assistant
+), Epsilon, Tag(content, Until()), End)
+
+parser generation prompt: <|im_start|>assistant
+
+0.05.711.366 I init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+0.05.711.395 D common_chat_templates_apply_jinja: using differential autoparser
+0.05.711.400 D [1m[38;5;126m=== Starting differential analysis ===
+[0m0.05.711.401 D [1m[38;5;214mPhase 1: Reasoning analysis
+[0m0.05.712.732 D [1m[38;5;214mPhase 2: Content analysis
+[0m0.05.714.121 D [1m[38;5;214mPhase 3: Tool call analysis
+[0m0.05.716.348 D 
+--- Reasoning & Content Structure ---
+0.05.716.355 D user_msg_start: <|im_start|>user
+0.05.716.356 D assistant_msg_start: <|im_start|>assistant
+0.05.716.357 D reasoning_mode: NONE
+0.05.716.358 D reasoning_start: ''
+0.05.716.358 D reasoning_end: ''
+0.05.716.359 D content_mode: PLAIN
+0.05.716.360 D content_start: ''
+0.05.716.360 D content_end: ''
+0.05.716.361 D 
+--- Tool Call Structure ---
+0.05.716.362 D tool_mode: JSON_NATIVE
+0.05.716.362 D supports_tools: true
+0.05.716.363 D supports_parallel_calls: true
+0.05.716.363 D tool_section_start: ''
+0.05.716.364 D tool_section_end: ''
+0.05.716.365 D per_call_start: '<tool_call>
+'
+0.05.716.365 D per_call_end: '</tool_call>'
+0.05.716.366 D func_name_prefix: ''
+0.05.716.366 D func_name_suffix: ''
+0.05.716.367 D func_close: ''
+0.05.716.367 D call_id_prefix: ''
+0.05.716.368 D call_id_suffix: ''
+0.05.716.369 D call_id_pos: 'NONE'
+0.05.716.369 D args_start: ''
+0.05.716.370 D args_end: ''
+0.05.716.370 D arg_name_prefix: ''
+0.05.716.370 D arg_name_suffix: ''
+0.05.716.371 D arg_value_prefix: ''
+0.05.716.372 D arg_value_suffix: ''
+0.05.716.372 D name_field: 'name'
+0.05.716.373 D args_field: 'arguments'
+0.05.716.373 D id_field: ''
+0.05.716.374 D gen_id_field: ''
+0.05.716.374 D parameter_order: 'name, arguments'
+0.05.716.375 D [1m[38;5;126m=== Differential analysis complete ===
+[0m0.05.716.758 D common_chat_templates_apply_jinja: generated parser:
+Sequence(Literal(<|im_start|>assistant
+), Epsilon, Tag(content, Until()), End)
+
+parser generation prompt: <|im_start|>assistant
+
+0.05.716.764 I srv          init: init: chat template, thinking = 0
+0.05.717.721 D common_chat_templates_apply_jinja: using differential autoparser
+0.05.717.726 D [1m[38;5;126m=== Starting differential analysis ===
+[0m0.05.717.727 D [1m[38;5;214mPhase 1: Reasoning analysis
+[0m0.05.719.140 D [1m[38;5;214mPhase 2: Content analysis
+[0m0.05.720.545 D [1m[38;5;214mPhase 3: Tool call analysis
+[0m0.05.722.734 D 
+--- Reasoning & Content Structure ---
+0.05.722.742 D user_msg_start: <|im_start|>user
+0.05.722.743 D assistant_msg_start: <|im_start|>assistant
+0.05.722.744 D reasoning_mode: NONE
+0.05.722.745 D reasoning_start: ''
+0.05.722.745 D reasoning_end: ''
+0.05.722.746 D content_mode: PLAIN
+0.05.722.746 D content_start: ''
+0.05.722.747 D content_end: ''
+0.05.722.748 D 
+--- Tool Call Structure ---
+0.05.722.749 D tool_mode: JSON_NATIVE
+0.05.722.749 D supports_tools: true
+0.05.722.750 D supports_parallel_calls: true
+0.05.722.763 D tool_section_start: ''
+0.05.722.764 D tool_section_end: ''
+0.05.722.765 D per_call_start: '<tool_call>
+'
+0.05.722.765 D per_call_end: '</tool_call>'
+0.05.722.765 D func_name_prefix: ''
+0.05.722.766 D func_name_suffix: ''
+0.05.722.766 D func_close: ''
+0.05.722.766 D call_id_prefix: ''
+0.05.722.767 D call_id_suffix: ''
+0.05.722.767 D call_id_pos: 'NONE'
+0.05.722.768 D args_start: ''
+0.05.722.768 D args_end: ''
+0.05.722.768 D arg_name_prefix: ''
+0.05.722.768 D arg_name_suffix: ''
+0.05.722.769 D arg_value_prefix: ''
+0.05.722.769 D arg_value_suffix: ''
+0.05.722.769 D name_field: 'name'
+0.05.722.770 D args_field: 'arguments'
+0.05.722.770 D id_field: ''
+0.05.722.770 D gen_id_field: ''
+0.05.722.771 D parameter_order: 'name, arguments'
+0.05.722.772 D [1m[38;5;126m=== Differential analysis complete ===
+[0m0.05.723.184 D common_chat_templates_apply_jinja: generated parser:
+Sequence(Literal(<|im_start|>assistant
+), Epsilon, Tag(content, Until()), End)
+
+parser generation prompt: <|im_start|>assistant
+
+0.05.723.326 D res  add_waiting_: add task 0 to waiting list. current waiting = 0 (before add)
+0.05.723.328 D que          post: new task, id = 0, front = 0
+0.05.724.831 D que    start_loop: processing new tasks
+0.05.724.876 D que    start_loop: processing task, id = 0
+0.05.725.145 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.05.725.417 I srv  get_availabl: updating prompt cache
+0.05.725.438 I srv          load:  - looking for better prompt, base f_keep = -1.000, sim = 0.000
+0.05.725.461 I srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 512 tokens, 8589934592 est)
+0.05.725.483 I srv  get_availabl: prompt cache update took 0.04 ms
+0.05.725.518 D slot launch_slot_: id  0 | task -1 | launching slot : {"id":0,"n_ctx":512,"speculative":false,"is_processing":false}
+0.05.725.597 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.05.725.671 I slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.800
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.05.725.698 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.05.725.721 D que    start_loop: update slots
+0.05.725.739 D srv  update_slots: posting NEXT_RESPONSE
+0.05.725.761 D que          post: new task, id = 1, front = 0
+0.05.725.785 I slot update_slots: id  0 | task 0 | new prompt, n_ctx_slot = 512, n_keep = 0, task.n_tokens = 30
+0.05.725.807 D res          send: sending result for task id = 0
+0.05.725.831 D res          send: task id = 0 pushed to result queue
+0.05.725.881 I slot update_slots: id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+0.05.725.927 I slot init_sampler: id  0 | task 0 | init sampler, took 0.01 ms, tokens: text = 30, total = 30
+0.05.725.974 D slot update_slots: id  0 | task 0 | main/do_checkpoint = no, pos_min = -1, pos_max = -1
+0.05.725.990 D srv  update_slots: decoding batch, n_tokens = 30
+0.05.726.008 D set_adapters_lora: adapters = 0x0
+0.05.726.025 D adapters_lora_are_same: adapters = 0x0
+0.05.726.042 D set_embeddings: value = 0
+0.15.831.772 D res          send: sending result for task id = 0
+0.15.831.813 D res          send: task id = 0 pushed to result queue
+0.15.831.834 D slot process_toke: id  0 | task 0 | stopped by limit, n_decoded = 1, n_predict = 1
+0.15.831.839 D slot process_toke: id  0 | task 0 | n_decoded = 1, n_remaining = 0, next token:  9707 'Hello'
+0.15.831.855 I slot print_timing: id  0 | task 0 | prompt eval time =   10105.93 ms /    30 tokens (  336.86 ms per token,     2.97 tokens per second)
+0.15.831.869 I slot print_timing: id  0 | task 0 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+0.15.831.873 I slot print_timing: id  0 | task 0 |       total time =   10105.93 ms /    31 tokens
+0.15.831.875 I slot print_timing: id  0 | task 0 |    graphs reused =          1
+0.15.831.946 D res          send: sending result for task id = 0
+0.15.831.959 D res          send: task id = 0 pushed to result queue
+0.15.831.964 I slot      release: id  0 | task 0 | stop processing: n_tokens = 30, truncated = 0
+0.15.831.968 D slot        reset: id  0 | task 0 | 
+0.15.831.976 D srv  update_slots: run slots completed
+0.15.831.981 D que    start_loop: waiting for new tasks
+0.15.831.983 D que    start_loop: processing new tasks
+0.15.831.995 D que    start_loop: processing task, id = 1
+0.15.832.001 D que    start_loop: update slots
+0.15.832.004 I srv  update_slots: all slots are idle
+0.15.832.005 D que    start_loop: waiting for new tasks
+0.15.832.007 D Parsed message: {"role":"assistant","content":"Hello"}
+0.15.832.017 D res  remove_waiti: remove task 0 from waiting list. current waiting = 1 (before remove)
+0.15.832.018 D srv          stop: all tasks already finished, no need to cancel
+1.41.158.893 D common_chat_templates_apply_jinja: using differential autoparser
+1.41.158.985 D [1m[38;5;126m=== Starting differential analysis ===
+[0m1.41.158.988 D [1m[38;5;214mPhase 1: Reasoning analysis
+[0m1.41.167.552 D [1m[38;5;214mPhase 2: Content analysis
+[0m1.41.175.326 D [1m[38;5;214mPhase 3: Tool call analysis
+[0m1.41.181.953 D 
+--- Reasoning & Content Structure ---
+1.41.182.006 D user_msg_start: <|im_start|>user
+1.41.182.026 D assistant_msg_start: <|im_start|>assistant
+1.41.182.045 D reasoning_mode: NONE
+1.41.182.063 D reasoning_start: ''
+1.41.182.081 D reasoning_end: ''
+1.41.182.098 D content_mode: PLAIN
+1.41.182.115 D content_start: ''
+1.41.182.159 D content_end: ''
+1.41.182.177 D 
+--- Tool Call Structure ---
+1.41.182.195 D tool_mode: JSON_NATIVE
+1.41.182.213 D supports_tools: true
+1.41.182.230 D supports_parallel_calls: true
+1.41.182.247 D tool_section_start: ''
+1.41.182.265 D tool_section_end: ''
+1.41.182.282 D per_call_start: '<tool_call>
+'
+1.41.182.299 D per_call_end: '</tool_call>'
+1.41.182.316 D func_name_prefix: ''
+1.41.182.333 D func_name_suffix: ''
+1.41.182.351 D func_close: ''
+1.41.182.368 D call_id_prefix: ''
+1.41.182.385 D call_id_suffix: ''
+1.41.182.403 D call_id_pos: 'NONE'
+1.41.182.421 D args_start: ''
+1.41.182.438 D args_end: ''
+1.41.182.455 D arg_name_prefix: ''
+1.41.182.471 D arg_name_suffix: ''
+1.41.182.488 D arg_value_prefix: ''
+1.41.182.522 D arg_value_suffix: ''
+1.41.182.538 D name_field: 'name'
+1.41.182.555 D args_field: 'arguments'
+1.41.182.573 D id_field: ''
+1.41.182.589 D gen_id_field: ''
+1.41.182.607 D parameter_order: 'name, arguments'
+1.41.182.624 D [1m[38;5;126m=== Differential analysis complete ===
+[0m1.41.184.187 D common_chat_templates_apply_jinja: generated parser:
+Sequence(Literal(<|im_start|>assistant
+), Epsilon, Tag(content, Until()), End)
+
+parser generation prompt: <|im_start|>assistant
+
+1.41.184.486 D res  add_waiting_: add task 2 to waiting list. current waiting = 0 (before add)
+1.41.184.521 D que          post: new task, id = 2, front = 0
+1.41.185.400 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.714 (> 0.100 thold), f_keep = 1.000
+1.41.185.801 D slot launch_slot_: id  0 | task -1 | launching slot : {"id":0,"n_ctx":512,"speculative":false,"is_processing":false,"id_task":0,"n_prompt_tokens":30,"n_prompt_tokens_processed":30,"n_prompt_tokens_cache":0,"params":{"seed":4294967295,"temperature":0.800000011920929,"dynatemp_range":0.0,"dynatemp_exponent":1.0,"top_k":40,"top_p":0.949999988079071,"min_p":0.05000000074505806,"top_n_sigma":-1.0,"xtc_probability":0.0,"xtc_threshold":0.10000000149011612,"typical_p":1.0,"repeat_last_n":64,"repeat_penalty":1.0,"presence_penalty":0.0,"frequency_penalty":0.0,"dry_multiplier":0.0,"dry_base":1.75,"dry_allowed_length":2,"dry_penalty_last_n":-1,"dry_sequence_breakers":["\n",":","\"","*"],"mirostat":0,"mirostat_tau":5.0,"mirostat_eta":0.10000000149011612,"stop":[],"max_tokens":1,"n_predict":1,"n_keep":0,"n_discard":0,"ignore_eos":false,"stream":true,"logit_bias":[],"n_probs":0,"min_keep":0,"grammar":"","grammar_lazy":false,"grammar_triggers":[],"preserved_tokens":[],"chat_format":"peg-native","reasoning_format":"deepseek","reasoning_in_content":false,"generation_prompt":"<|im_start|>assistant\n","samplers":["penalties","dry","top_n_sigma","top_k","typ_p","top_p","min_p","xtc","temperature"],"speculative.types":"none","timings_per_token":true,"post_sampling_probs":false,"backend_sampling":false,"lora":[]},"next_token":[{"has_next_token":false,"has_new_line":false,"n_remain":0,"n_decoded":1}],"prompt":"<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nHello<|im_end|>\n<|im_start|>assistant\n","generated":""}
+1.41.186.335 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+1.41.186.377 I slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.800
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+1.41.186.392 I slot launch_slot_: id  0 | task 2 | processing task, is_child = 0
+1.41.186.405 D que    start_loop: update slots
+1.41.186.410 D srv  update_slots: posting NEXT_RESPONSE
+1.41.186.415 D que          post: new task, id = 3, front = 0
+1.41.186.425 I slot update_slots: id  0 | task 2 | new prompt, n_ctx_slot = 512, n_keep = 0, task.n_tokens = 42
+1.41.186.454 D res          send: sending result for task id = 2
+1.41.186.465 D res          send: task id = 2 pushed to result queue
+1.41.186.479 I slot update_slots: id  0 | task 2 | cached n_tokens = 30, memory_seq_rm [30, end)
+1.41.186.573 I slot init_sampler: id  0 | task 2 | init sampler, took 0.02 ms, tokens: text = 42, total = 42
+1.41.186.591 D slot update_slots: id  0 | task 2 | main/do_checkpoint = no, pos_min = 0, pos_max = 29
+1.41.186.602 D srv  update_slots: decoding batch, n_tokens = 12
+1.41.186.611 D set_adapters_lora: adapters = 0x0
+1.41.186.614 D adapters_lora_are_same: adapters = 0x0
+1.41.186.619 D set_embeddings: value = 0
+1.45.571.745 D res          send: sending result for task id = 2
+1.45.571.787 D res          send: task id = 2 pushed to result queue
+1.45.571.808 D slot process_toke: id  0 | task 2 | stopped by limit, n_decoded = 1, n_predict = 1
+1.45.571.813 D slot process_toke: id  0 | task 2 | n_decoded = 1, n_remaining = 0, next token:  9707 'Hello'
+1.45.571.829 I slot print_timing: id  0 | task 2 | prompt eval time =    4385.27 ms /    12 tokens (  365.44 ms per token,     2.74 tokens per second)
+1.45.571.835 I slot print_timing: id  0 | task 2 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+1.45.571.847 I slot print_timing: id  0 | task 2 |       total time =    4385.27 ms /    13 tokens
+1.45.571.849 I slot print_timing: id  0 | task 2 |    graphs reused =          1
+1.45.571.922 D res          send: sending result for task id = 2
+1.45.571.939 D res          send: task id = 2 pushed to result queue
+1.45.571.956 I slot      release: id  0 | task 2 | stop processing: n_tokens = 42, truncated = 0
+1.45.571.970 D slot        reset: id  0 | task 2 | 
+1.45.572.007 D srv  update_slots: run slots completed
+1.45.572.020 D que    start_loop: waiting for new tasks
+1.45.572.023 D que    start_loop: processing new tasks
+1.45.572.034 D que    start_loop: processing task, id = 3
+1.45.572.039 D que    start_loop: update slots
+1.45.572.042 I srv  update_slots: all slots are idle
+1.45.572.044 D que    start_loop: waiting for new tasks
+1.45.572.067 D Parsed message: {"role":"assistant","content":"Hello"}
+1.45.572.077 D res  remove_waiti: remove task 2 from waiting list. current waiting = 1 (before remove)
+1.45.572.080 D srv          stop: all tasks already finished, no need to cancel
+2.16.281.724 D common_chat_templates_apply_jinja: using differential autoparser
+2.16.281.808 D [1m[38;5;126m=== Starting differential analysis ===
+[0m2.16.281.812 D [1m[38;5;214mPhase 1: Reasoning analysis
+[0m2.16.289.188 D [1m[38;5;214mPhase 2: Content analysis
+[0m2.16.293.287 D [1m[38;5;214mPhase 3: Tool call analysis
+[0m2.16.297.021 D 
+--- Reasoning & Content Structure ---
+2.16.297.066 D user_msg_start: <|im_start|>user
+2.16.297.082 D assistant_msg_start: <|im_start|>assistant
+2.16.297.100 D reasoning_mode: NONE
+2.16.297.115 D reasoning_start: ''
+2.16.297.130 D reasoning_end: ''
+2.16.297.145 D content_mode: PLAIN
+2.16.297.159 D content_start: ''
+2.16.297.174 D content_end: ''
+2.16.297.189 D 
+--- Tool Call Structure ---
+2.16.297.205 D tool_mode: JSON_NATIVE
+2.16.297.220 D supports_tools: true
+2.16.297.235 D supports_parallel_calls: true
+2.16.297.250 D tool_section_start: ''
+2.16.297.264 D tool_section_end: ''
+2.16.297.279 D per_call_start: '<tool_call>
+'
+2.16.297.293 D per_call_end: '</tool_call>'
+2.16.297.309 D func_name_prefix: ''
+2.16.297.324 D func_name_suffix: ''
+2.16.297.341 D func_close: ''
+2.16.297.376 D call_id_prefix: ''
+2.16.297.391 D call_id_suffix: ''
+2.16.297.406 D call_id_pos: 'NONE'
+2.16.297.421 D args_start: ''
+2.16.297.435 D args_end: ''
+2.16.297.450 D arg_name_prefix: ''
+2.16.297.466 D arg_name_suffix: ''
+2.16.297.493 D arg_value_prefix: ''
+2.16.297.508 D arg_value_suffix: ''
+2.16.297.522 D name_field: 'name'
+2.16.297.560 D args_field: 'arguments'
+2.16.297.576 D id_field: ''
+2.16.297.590 D gen_id_field: ''
+2.16.297.607 D parameter_order: 'name, arguments'
+2.16.297.622 D [1m[38;5;126m=== Differential analysis complete ===
+[0m2.16.299.298 D common_chat_templates_apply_jinja: generated parser:
+Sequence(Literal(<|im_start|>assistant
+), Epsilon, Tag(content, Until()), End)
+
+parser generation prompt: <|im_start|>assistant
+
+2.16.299.494 D res  add_waiting_: add task 4 to waiting list. current waiting = 0 (before add)
+2.16.299.516 D que          post: new task, id = 4, front = 0
+2.16.300.500 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, sim_best = 0.778 (> 0.100 thold), f_keep = 1.000
+2.16.301.046 D slot launch_slot_: id  0 | task -1 | launching slot : {"id":0,"n_ctx":512,"speculative":false,"is_processing":false,"id_task":2,"n_prompt_tokens":42,"n_prompt_tokens_processed":12,"n_prompt_tokens_cache":0,"params":{"seed":4294967295,"temperature":0.800000011920929,"dynatemp_range":0.0,"dynatemp_exponent":1.0,"top_k":40,"top_p":0.949999988079071,"min_p":0.05000000074505806,"top_n_sigma":-1.0,"xtc_probability":0.0,"xtc_threshold":0.10000000149011612,"typical_p":1.0,"repeat_last_n":64,"repeat_penalty":1.0,"presence_penalty":0.0,"frequency_penalty":0.0,"dry_multiplier":0.0,"dry_base":1.75,"dry_allowed_length":2,"dry_penalty_last_n":-1,"dry_sequence_breakers":["\n",":","\"","*"],"mirostat":0,"mirostat_tau":5.0,"mirostat_eta":0.10000000149011612,"stop":[],"max_tokens":1,"n_predict":1,"n_keep":0,"n_discard":0,"ignore_eos":false,"stream":true,"logit_bias":[],"n_probs":0,"min_keep":0,"grammar":"","grammar_lazy":false,"grammar_triggers":[],"preserved_tokens":[],"chat_format":"peg-native","reasoning_format":"deepseek","reasoning_in_content":false,"generation_prompt":"<|im_start|>assistant\n","samplers":["penalties","dry","top_n_sigma","top_k","typ_p","top_p","min_p","xtc","temperature"],"speculative.types":"none","timings_per_token":true,"post_sampling_probs":false,"backend_sampling":false,"lora":[]},"next_token":[{"has_next_token":false,"has_new_line":false,"n_remain":0,"n_decoded":1}],"prompt":"<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nHello<|im_end|>\n<|im_start|>assistant\nHello<|im_end|>\n<|im_start|>user\nhi<|im_end|>\n<|im_start|>assistant\n","generated":""}
+2.16.301.840 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+2.16.301.892 I slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.800
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2.16.301.909 I slot launch_slot_: id  0 | task 4 | processing task, is_child = 0
+2.16.301.915 D que    start_loop: update slots
+2.16.301.930 D srv  update_slots: posting NEXT_RESPONSE
+2.16.301.948 D que          post: new task, id = 5, front = 0
+2.16.301.972 I slot update_slots: id  0 | task 4 | new prompt, n_ctx_slot = 512, n_keep = 0, task.n_tokens = 54
+2.16.302.003 D res          send: sending result for task id = 4
+2.16.302.017 D res          send: task id = 4 pushed to result queue
+2.16.302.041 I slot update_slots: id  0 | task 4 | cached n_tokens = 42, memory_seq_rm [42, end)
+2.16.302.155 I slot init_sampler: id  0 | task 4 | init sampler, took 0.04 ms, tokens: text = 54, total = 54
+2.16.302.176 D slot update_slots: id  0 | task 4 | main/do_checkpoint = no, pos_min = 0, pos_max = 41
+2.16.302.178 D srv  update_slots: decoding batch, n_tokens = 12
+2.16.302.187 D set_adapters_lora: adapters = 0x0
+2.16.302.191 D adapters_lora_are_same: adapters = 0x0
+2.16.302.206 D set_embeddings: value = 0
+2.20.734.802 D res          send: sending result for task id = 4
+2.20.734.816 D res          send: task id = 4 pushed to result queue
+2.20.734.823 D slot process_toke: id  0 | task 4 | stopped by limit, n_decoded = 1, n_predict = 1
+2.20.734.824 D slot process_toke: id  0 | task 4 | n_decoded = 1, n_remaining = 0, next token:  9707 'Hello'
+2.20.734.830 I slot print_timing: id  0 | task 4 | prompt eval time =    4432.82 ms /    12 tokens (  369.40 ms per token,     2.71 tokens per second)
+2.20.734.831 I slot print_timing: id  0 | task 4 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token, 1000000.00 tokens per second)
+2.20.734.833 I slot print_timing: id  0 | task 4 |       total time =    4432.82 ms /    13 tokens
+2.20.734.833 I slot print_timing: id  0 | task 4 |    graphs reused =          2
+2.20.734.853 D res          send: sending result for task id = 4
+2.20.734.853 D res          send: task id = 4 pushed to result queue
+2.20.734.856 I slot      release: id  0 | task 4 | stop processing: n_tokens = 54, truncated = 0
+2.20.734.857 D slot        reset: id  0 | task 4 | 
+2.20.734.867 D srv  update_slots: run slots completed
+2.20.734.869 D que    start_loop: waiting for new tasks
+2.20.734.870 D que    start_loop: processing new tasks
+2.20.734.872 D que    start_loop: processing task, id = 5
+2.20.734.874 D que    start_loop: update slots
+2.20.734.875 I srv  update_slots: all slots are idle
+2.20.734.876 D que    start_loop: waiting for new tasks
+2.20.735.056 D Parsed message: {"role":"assistant","content":"Hello"}
+2.20.735.071 D res  remove_waiti: remove task 4 from waiting list. current waiting = 1 (before remove)
+2.20.735.073 D srv          stop: all tasks already finished, no need to cancel
