@@ -1,0 +1,24 @@
+[0/2] Re-checking globbed directories...
+[1/22] Performing build step for 'vulkan-shaders-gen'
+ninja: no work to do.
+[2/22] Performing install step for 'vulkan-shaders-gen'
+-- Installing: /data/data/com.termux/files/home/ai-src/llama.cpp-b9590/build-adreno660/RelWithDebInfo/./vulkan-shaders-gen
+[3/22] Completed 'vulkan-shaders-gen'
+[4/22] Generate vulkan shaders for mul_mat_vec_q6_k.comp
+[5/22] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/mul_mat_vec_q6_k.comp.cpp.o
+[6/22] Building CXX object ggml/src/ggml-vulkan/CMakeFiles/ggml-vulkan.dir/ggml-vulkan.cpp.o
+[7/22] Linking CXX shared library bin/libggml-vulkan.so.0.14.0
+[8/22] Creating library symlink bin/libggml-vulkan.so.0 bin/libggml-vulkan.so
+[9/22] Linking CXX shared library bin/libggml.so.0.14.0
+[10/22] Creating library symlink bin/libggml.so.0 bin/libggml.so
+[11/22] Linking CXX shared library bin/libllama.so.0.0.1
+[12/22] Creating library symlink bin/libllama.so.0 bin/libllama.so
+[13/22] Linking CXX shared library bin/libmtmd.so.0.0.1
+[14/22] Creating library symlink bin/libmtmd.so.0 bin/libmtmd.so
+[15/22] Linking CXX shared library bin/libllama-common.so.0.0.1
+[16/22] Creating library symlink bin/libllama-common.so.0 bin/libllama-common.so
+[17/22] Linking CXX shared library bin/libllama-bench-impl.so
+[18/22] Linking CXX shared library bin/libllama-cli-impl.so
+[19/22] Linking CXX executable bin/test-backend-ops
+[20/22] Linking CXX executable bin/llama-bench
+[21/22] Linking CXX executable bin/llama-cli
